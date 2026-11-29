@@ -1,0 +1,63 @@
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/deploy-pages.yml"
+      - "site/**"
+      - "examples/recorded-run/demo-report.html"
+      - "examples/recorded-run/demo-report.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static site
+        run: |
+          mkdir -p dist/site/demo
+          cp -R site/. dist/site/
+          cp examples/recorded-run/demo-report.html dist/site/demo/report.html
+          cp examples/recorded-run/demo-report.json dist/site/demo/report.json
+          touch dist/site/.nojekyll
+          test -s dist/site/index.html
+          test -s dist/site/demo/index.html
+          test -s dist/site/demo/report.html
+          test -s dist/site/demo/report.json
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="ModelShift finds AI model dependencies, tracks lifecycle evidence, and checks migrations with deterministic tests."
+    >
+    <title>ModelShift — AI model dependency lifecycle tooling</title>
+    <link rel="stylesheet" href="assets/site.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="./" aria-label="ModelShift home">
+          <span class="wordmark-mark" aria-hidden="true">M</span>
+          <span>ModelShift</span>
+        </a>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="#overview">Overview</a>
+          <a href="#features">Features</a>
+          <a href="#demo">Demo</a>
+          <a href="#documentation">Documentation</a>
+          <a
+            class="nav-github"
+            href="https://github.com/Thusharctrl/ModelShift-1.0.0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero section-space" id="overview">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Local-first developer tooling</p>
+            <h1>Know your AI model dependencies before they become a problem.</h1>
+            <p class="hero-lede">
+              ModelShift helps developers discover AI model dependencies, track lifecycle
+              changes, and validate model migrations using deterministic tests.
+            </p>
+            <div class="button-row">
+              <a class="button button-primary" href="demo/">Explore the demo <span aria-hidden="true">→</span></a>
+              <a
+                class="button button-secondary"
+                href="https://github.com/Thusharctrl/ModelShift-1.0.0"
+                target="_blank"
+                rel="noopener noreferrer"
+              >View GitHub repository</a>
+            </div>
+            <p class="hero-footnote">Static analysis. Preserved evidence. Offline replay.</p>
+          </div>
+
+          <aside class="workflow-card" aria-label="ModelShift workflow">
+            <div class="workflow-card-head">
+              <span class="eyebrow">A focused workflow</span>
+              <span class="workflow-status"><span aria-hidden="true"></span>Runs locally</span>
+            </div>
+            <ol class="workflow-list">
+              <li>
+                <span class="step-index">01</span>
+                <div>
+                  <strong>Scan the repository</strong>
+                  <code>modelshift scan .</code>
+                </div>
+              </li>
+              <li>
+                <span class="step-index">02</span>
+                <div>
+                  <strong>Review lifecycle evidence</strong>
+                  <code>modelshift lifecycle check .</code>
+                </div>
+              </li>
+              <li>
+                <span class="step-index">03</span>
+                <div>
+                  <strong>Replay a migration suite</strong>
+                  <code>modelshift test --suite suite.yaml …</code>
+                </div>
+              </li>
+            </ol>
+            <p class="workflow-card-note">No hosted service or source-code upload.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Product characteristics">
+        <div class="container trust-list">
+          <span>Local-first CLI</span>
+          <span>Source code is not executed</span>
+          <span>Saved-output migration tests</span>
+          <span>No backend required</span>
+        </div>
+      </section>
+
+      <section class="section-space" id="features">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Core capabilities</p>
+            <h2>Understand the change before it reaches production.</h2>
+            <p>One small workflow for discovering model references and assessing a planned migration.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="card-index">01</span>
+              <h3>Dependency Detection</h3>
+              <p>Discover model references in supported source code and configuration files, with file locations and confidence.</p>
+              <a href="#documentation">See scan commands <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="feature-card">
+              <span class="card-index">02</span>
+              <h3>Lifecycle Monitoring</h3>
+              <p>Identify deprecated, retired, scheduled, and unknown statuses while retaining the source evidence and its verification state.</p>
+              <a href="https://github.com/Thusharctrl/ModelShift-1.0.0/blob/main/docs/LIFECYCLE.md" target="_blank" rel="noopener noreferrer">Lifecycle documentation <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="feature-card">
+              <span class="card-index">03</span>
+              <h3>Migration Regression Testing</h3>
+              <p>Compare candidate model outputs with saved baselines using deterministic validators—without requiring live inference.</p>
+              <a href="https://github.com/Thusharctrl/ModelShift-1.0.0/blob/main/docs/DEMO.md" target="_blank" rel="noopener noreferrer">Offline demo walkthrough <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-space section-tint" id="how-it-works">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">How it works</p>
+            <h2>Scan → Detect → Evaluate</h2>
+            <p>Each step produces inspectable results; ModelShift does not rewrite your application.</p>
+          </div>
+          <ol class="steps-grid">
+            <li class="step-card">
+              <span class="step-number">1</span>
+              <h3>Scan</h3>
+              <p>Read supported source and configuration files statically. The target project is not executed.</p>
+              <code>modelshift scan ./service</code>
+            </li>
+            <li class="step-card">
+              <span class="step-number">2</span>
+              <h3>Detect</h3>
+              <p>Match discovered identifiers against the curated registry and inspect status, evidence, and uncertainty.</p>
+              <code>modelshift lifecycle check ./service</code>
+            </li>
+            <li class="step-card">
+              <span class="step-number">3</span>
+              <h3>Evaluate</h3>
+              <p>Replay saved candidate outputs against baselines and validators, then produce a local report.</p>
+              <code>modelshift report --out report.html</code>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section-space" id="demo">
+        <div class="container demo-callout">
+          <div>
+            <p class="eyebrow">Recorded demonstration</p>
+            <h2>Inspect the report, not a mockup.</h2>
+            <p>The demo page embeds the committed ModelShift HTML report from the synthetic external application.</p>
+            <p class="muted-copy">This is a fixed prerecorded scan—not a live scan of visitor-provided code. No uploads or provider calls.</p>
+          </div>
+          <a class="button button-primary" href="demo/">Open the report <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="section-space section-tint" id="documentation">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Get started</p>
+            <h2>A CLI workflow you can run in your own repository.</h2>
+            <p>ModelShift requires Python 3.11 or newer. Install it locally, then run each command from your project environment.</p>
+          </div>
+
+          <div class="docs-layout">
+            <article class="docs-card">
+              <h3>Install</h3>
+              <p>Create an environment and install the CLI from the repository:</p>
+              <pre><code>python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+modelshift --version</code></pre>
+              <p class="docs-note">On Windows, activate with <code>.venv\Scripts\activate</code>.</p>
+            </article>
+            <article class="docs-card">
+              <h3>Scan and check lifecycle</h3>
+              <p>Pass a repository path. Scanning is static; lifecycle checks use the configured local registry.</p>
+              <pre><code>modelshift scan ./your-repository
+modelshift lifecycle check ./your-repository</code></pre>
+            </article>
+            <article class="docs-card">
+              <h3>Test a migration offline</h3>
+              <p>Replay candidate responses saved by case ID. Without saved output, a case is not comparable—not a pass.</p>
+              <pre><code>modelshift test \
+  --suite tests/modelshift-suite.yaml \
+  --candidate new-model-id \
+  --incumbent old-model-id \
+  --outputs tests/candidate-outputs.json</code></pre>
+            </article>
+            <article class="docs-card">
+              <h3>Generate HTML and JSON</h3>
+              <p>Render the latest stored scan and run as a self-contained HTML report and machine-readable JSON.</p>
+              <pre><code>modelshift report \
+  --out modelshift-report.html \
+  --json-out modelshift-report.json</code></pre>
+            </article>
+          </div>
+
+          <div class="docs-disclosure">
+            <strong>Know the limits.</strong>
+            <span>Detection covers documented patterns, not every possible model reference. Registry records can be unverified or unknown; their uncertainty is preserved. Live provider requests require an explicit <code>--live</code> option. Offline tests use saved outputs.</span>
+            <a href="https://github.com/Thusharctrl/ModelShift-1.0.0/blob/main/docs/CLI.md" target="_blank" rel="noopener noreferrer">Read the CLI reference <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand">
+          <a class="wordmark" href="./">
+            <span class="wordmark-mark" aria-hidden="true">M</span>
+            <span>ModelShift</span>
+          </a>
+          <p>Local-first tooling for AI model dependency visibility and migration confidence.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="https://github.com/Thusharctrl/ModelShift-1.0.0" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+          <a href="https://github.com/Thusharctrl/ModelShift-1.0.0/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0 release</a>
+          <a href="https://github.com/Thusharctrl/ModelShift-1.0.0/tree/main/docs" target="_blank" rel="noopener noreferrer">Documentation</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <span>ModelShift 1.0.0</span>
+        <span>Static documentation site · No visitor data collected</span>
+      </div>
+    </footer>
+  </body>
+</html>
