@@ -134,11 +134,12 @@ See `docs/CLI.md`. Codes: 0 success, 1 internal, 2 usage/config, 3 lifecycle und
   generated 1,000-file fixture in `tests/test_performance.py` (the test prints the number
   and asserts the bound).
 - Dependencies are pure Python (typer, pydantic, PyYAML, Jinja2, jsonschema, httpx); no
-  native build step. Windows verified; macOS/Linux not exercised in this build.
+  native build step. Windows/Python 3.12 was previously verified; release checks also ran
+  on macOS/Python 3.15. Linux remains untested.
 
 ## 12. Test strategy and results
 
-155 tests, all passing (`pytest -q`):
+156 tests, all passing (`pytest -q`):
 
 | Layer | File | Covers |
 | --- | --- | --- |
@@ -172,7 +173,8 @@ migration suite with deliberate regressions plus an all-passing suite for exit-c
 - Cross-source conflict detection compares only sources present in the registry's
   `sources` list; a registry with one source per model cannot observe a disagreement.
 - Structured config line numbers are best-effort.
-- Only Windows/Python 3.12 was run here.
+- Windows/Python 3.12 was previously run; release-preparation checks also ran on
+  macOS/Python 3.15. Linux was not exercised.
 
 ## 14. Failure handling summary
 

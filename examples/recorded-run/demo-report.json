@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "tool_version": "1.0.0",
+  "generated_at": "2026-11-29T09:23:38.116735Z",
+  "repository": {
+    "label": "demo-app",
+    "path": "demo-app"
+  },
+  "registry_id": "modelshift-curated-2026-11-29",
+  "config_hash": "31083956f1a7bd8b",
+  "scan": {
+    "alerts": [
+      {
+        "announced_at": "2026-04-14",
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": -167,
+        "excerpt": "`claude-sonnet-4-20250514` | Retired | April 14, 2026 | June 15, 2026",
+        "findings": [
+          {
+            "column": 11,
+            "confidence": "high",
+            "detection_type": "model_constant",
+            "key": "MODEL_ID",
+            "line": 3,
+            "method": "ast",
+            "model_id": "claude-sonnet-4-20250514",
+            "path": "app/support_classifier.py",
+            "provider": "anthropic",
+            "review_state": "confirmed",
+            "snippet": "MODEL_ID = \"claude-sonnet-4-20250514\"",
+            "value": "claude-sonnet-4-20250514"
+          },
+          {
+            "column": null,
+            "confidence": "high",
+            "detection_type": "config_key",
+            "key": "model",
+            "line": 7,
+            "method": "config_parser",
+            "model_id": "claude-sonnet-4-20250514",
+            "path": "config/models.yaml",
+            "provider": "anthropic",
+            "review_state": "confirmed",
+            "snippet": "model: claude-sonnet-4-20250514",
+            "value": "claude-sonnet-4-20250514"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "claude-sonnet-4-20250514 is retired (shutdown 2026-06-15); no verified official source for this record",
+        "model_id": "claude-sonnet-4-20250514",
+        "provider": "anthropic",
+        "release_at": null,
+        "replacement_id": null,
+        "review_candidates": [],
+        "severity": "critical",
+        "shutdown_at": "2026-06-15",
+        "source_id": "anthropic-deprecations",
+        "source_status": "unverified",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "status": "retired",
+        "verified_at": "2026-11-29T00:00:00Z"
+      },
+      {
+        "announced_at": "2025-06-17",
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": 2,
+        "excerpt": "`gemini-2.5-pro` is deprecated; effective December 1, 2026, API requests automatically route to `gemini-3.8-flash`.",
+        "findings": [
+          {
+            "column": 11,
+            "confidence": "high",
+            "detection_type": "model_constant",
+            "key": "MODEL_ID",
+            "line": 3,
+            "method": "ast",
+            "model_id": "gemini-2.5-pro",
+            "path": "app/summarizer.py",
+            "provider": "google",
+            "review_state": "confirmed",
+            "snippet": "MODEL_ID = \"gemini-2.5-pro\"",
+            "value": "gemini-2.5-pro"
+          },
+          {
+            "column": null,
+            "confidence": "high",
+            "detection_type": "config_key",
+            "key": "model",
+            "line": 3,
+            "method": "config_parser",
+            "model_id": "gemini-2.5-pro",
+            "path": "config/settings.toml",
+            "provider": "google",
+            "review_state": "confirmed",
+            "snippet": "model = \"gemini-2.5-pro\"",
+            "value": "gemini-2.5-pro"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "gemini-2.5-pro is deprecated with retirement announced for 2026-12-01; official replacement: gemini-3.8-flash",
+        "model_id": "gemini-2.5-pro",
+        "provider": "google",
+        "release_at": null,
+        "replacement_id": "gemini-3.8-flash",
+        "review_candidates": [
+          "gemini-1.5-pro"
+        ],
+        "severity": "warning",
+        "shutdown_at": "2026-12-01",
+        "source_id": "gemini-deprecations",
+        "source_status": "ok",
+        "source_url": "https://ai.google.dev/gemini-api/docs/deprecations",
+        "status": "deprecated",
+        "verified_at": "2026-11-29T00:00:00Z"
+      },
+      {
+        "announced_at": null,
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": null,
+        "excerpt": null,
+        "findings": [
+          {
+            "column": 16,
+            "confidence": "high",
+            "detection_type": "model_constant",
+            "key": "DEFAULT_MODEL",
+            "line": 5,
+            "method": "ast",
+            "model_id": "gpt-4o",
+            "path": "app/chatbot.py",
+            "provider": "openai",
+            "review_state": "confirmed",
+            "snippet": "DEFAULT_MODEL = \"gpt-4o\"",
+            "value": "gpt-4o"
+          },
+          {
+            "column": null,
+            "confidence": "high",
+            "detection_type": "config_key",
+            "key": "model",
+            "line": 4,
+            "method": "config_parser",
+            "model_id": "gpt-4o",
+            "path": "config/models.yaml",
+            "provider": "openai",
+            "review_state": "confirmed",
+            "snippet": "model: gpt-4o",
+            "value": "gpt-4o"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "gpt-4o has unknown lifecycle status in the registry; no verified official source for this record",
+        "model_id": "gpt-4o",
+        "provider": "openai",
+        "release_at": null,
+        "replacement_id": null,
+        "review_candidates": [
+          "gpt-4"
+        ],
+        "severity": "warning",
+        "shutdown_at": null,
+        "source_id": "openai-deprecations",
+        "source_status": "unverified",
+        "source_url": "https://developers.openai.com/api/docs/deprecations",
+        "status": "unknown",
+        "verified_at": null
+      }
+    ],
+    "config_hash": "31083956f1a7bd8b",
+    "findings": [
+      {
+        "column": 16,
+        "confidence": "high",
+        "detection_type": "model_constant",
+        "key": "DEFAULT_MODEL",
+        "line": 5,
+        "method": "ast",
+        "model_id": "gpt-4o",
+        "path": "app/chatbot.py",
+        "provider": "openai",
+        "review_state": "confirmed",
+        "snippet": "DEFAULT_MODEL = \"gpt-4o\"",
+        "value": "gpt-4o"
+      },
+      {
+        "column": 15,
+        "confidence": "low",
+        "detection_type": "model_constant",
+        "key": "ACTIVE_MODEL",
+        "line": 6,
+        "method": "ast",
+        "model_id": null,
+        "path": "app/chatbot.py",
+        "provider": "unknown",
+        "review_state": "unresolved",
+        "snippet": "ACTIVE_MODEL = os.getenv(\"SUPPORT_CHAT_MODEL\", DEFAULT_MODEL)",
+        "value": "os.getenv('SUPPORT_CHAT_MODEL', DEFAULT_MODEL)"
+      },
+      {
+        "column": 11,
+        "confidence": "high",
+        "detection_type": "model_constant",
+        "key": "MODEL_ID",
+        "line": 3,
+        "method": "ast",
+        "model_id": "gemini-2.5-pro",
+        "path": "app/summarizer.py",
+        "provider": "google",
+        "review_state": "confirmed",
+        "snippet": "MODEL_ID = \"gemini-2.5-pro\"",
+        "value": "gemini-2.5-pro"
+      },
+      {
+        "column": 11,
+        "confidence": "high",
+        "detection_type": "model_constant",
+        "key": "MODEL_ID",
+        "line": 3,
+        "method": "ast",
+        "model_id": "claude-sonnet-4-20250514",
+        "path": "app/support_classifier.py",
+        "provider": "anthropic",
+        "review_state": "confirmed",
+        "snippet": "MODEL_ID = \"claude-sonnet-4-20250514\"",
+        "value": "claude-sonnet-4-20250514"
+      },
+      {
+        "column": null,
+        "confidence": "high",
+        "detection_type": "config_key",
+        "key": "model",
+        "line": 4,
+        "method": "config_parser",
+        "model_id": "gpt-4o",
+        "path": "config/models.yaml",
+        "provider": "openai",
+        "review_state": "confirmed",
+        "snippet": "model: gpt-4o",
+        "value": "gpt-4o"
+      },
+      {
+        "column": null,
+        "confidence": "high",
+        "detection_type": "config_key",
+        "key": "model",
+        "line": 7,
+        "method": "config_parser",
+        "model_id": "claude-sonnet-4-20250514",
+        "path": "config/models.yaml",
+        "provider": "anthropic",
+        "review_state": "confirmed",
+        "snippet": "model: claude-sonnet-4-20250514",
+        "value": "claude-sonnet-4-20250514"
+      },
+      {
+        "column": null,
+        "confidence": "high",
+        "detection_type": "config_key",
+        "key": "model",
+        "line": 3,
+        "method": "config_parser",
+        "model_id": "gemini-2.5-pro",
+        "path": "config/settings.toml",
+        "provider": "google",
+        "review_state": "confirmed",
+        "snippet": "model = \"gemini-2.5-pro\"",
+        "value": "gemini-2.5-pro"
+      }
+    ],
+    "finished_at": "2026-11-29T09:23:36.248240Z",
+    "notices": [],
+    "repo_path": "demo-app",
+    "scan_id": "617ca22e0769",
+    "skipped": [],
+    "skipped_examples": [
+      ".gitignore (unsupported file type)",
+      "README.md (unsupported file type)",
+      "requirements.txt (unsupported file type)"
+    ],
+    "skipped_reasons": {
+      "unsupported file type": 3
+    },
+    "started_at": "2026-11-29T09:23:36.247830Z",
+    "stats": {
+      "by_provider": {
+        "anthropic": 2,
+        "google": 2,
+        "openai": 2,
+        "unknown": 1
+      },
+      "by_status": {
+        "deprecated": 1,
+        "retired": 1,
+        "unknown": 1
+      },
+      "confirmed": 6,
+      "duration_ms": 19.9,
+      "files_scanned": 8,
+      "files_skipped": 3,
+      "findings": 7,
+      "review_candidates": 0,
+      "unresolved": 1
+    },
+    "tool_version": "1.0.0",
+    "unsupported_files": [
+      ".gitignore",
+      "README.md",
+      "requirements.txt"
+    ]
+  },
+  "scan_summary": {
+    "scan_id": "617ca22e0769",
+    "scanned_at": "2026-11-29T09:23:36.248240Z",
+    "files_scanned": 8,
+    "files_skipped": 3,
+    "findings": 7,
+    "confirmed": 6,
+    "review_candidates": 0,
+    "unresolved": 1,
+    "duration_ms": 19.9,
+    "alerts": {
+      "critical": 1,
+      "warning": 2,
+      "info": 0
+    }
+  },
+  "migration": {
+    "run": {
+      "candidate_id": "claude-sonnet-4-20250514",
+      "cases": [
+        {
+          "baseline_available": true,
+          "baseline_output": "{\n  \"category\": \"billing\",\n  \"priority\": \"high\",\n  \"summary\": \"Customer was double charged for the October invoice.\"\n}\n",
+          "candidate_output": "{\"category\": \"billing\", \"priority\": \"high\", \"summary\": \"Customer was double charged for the October invoice.\"}",
+          "case_id": "ticket-001-schema",
+          "diff": {
+            "changed_lines": 0,
+            "diff": null,
+            "kind": "json",
+            "summary": "candidate output is structurally identical to the baseline"
+          },
+          "error_code": null,
+          "failure_class": null,
+          "latency_ms": null,
+          "message": "all configured checks passed",
+          "status": "passed",
+          "validators": [
+            {
+              "actual": null,
+              "expected": "schemas/ticket.schema.json",
+              "message": "output satisfies the schema",
+              "status": "passed",
+              "type": "json_schema",
+              "validator": "json_schema"
+            },
+            {
+              "actual": null,
+              "expected": "category, priority, summary",
+              "message": "all required fields are present",
+              "status": "passed",
+              "type": "required_fields",
+              "validator": "required_fields"
+            },
+            {
+              "actual": null,
+              "expected": null,
+              "message": "candidate output matches the saved baseline",
+              "status": "passed",
+              "type": "baseline_match",
+              "validator": "baseline_match"
+            }
+          ]
+        },
+        {
+          "baseline_available": false,
+          "baseline_output": null,
+          "candidate_output": "MIGRATION_OK",
+          "case_id": "ticket-002-exact",
+          "diff": null,
+          "error_code": null,
+          "failure_class": null,
+          "latency_ms": null,
+          "message": "all configured checks passed",
+          "status": "passed",
+          "validators": [
+            {
+              "actual": "MIGRATION_OK",
+              "expected": "MIGRATION_OK",
+              "message": "output matches the expected value",
+              "status": "passed",
+              "type": "exact",
+              "validator": "exact"
+            }
+          ]
+        },
+        {
+          "baseline_available": true,
+          "baseline_output": "{\n  \"category\": \"technical\",\n  \"priority\": \"normal\",\n  \"summary\": \"The dashboard fails to render for the affected tenant.\"\n}\n",
+          "candidate_output": "{\"category\": \"technical\", \"summary\": \"The dashboard fails to render for the affected tenant.\"}",
+          "case_id": "ticket-003-missing-field",
+          "diff": {
+            "changed_lines": 7,
+            "diff": "--- baseline\n+++ candidate\n@@ -1,6 +1 @@\n-{\n-  \"category\": \"technical\",\n-  \"priority\": \"normal\",\n-  \"summary\": \"The dashboard fails to render for the affected tenant.\"\n-}\n-\n+{\"category\": \"technical\", \"summary\": \"The dashboard fails to render for the affected tenant.\"}",
+            "kind": "json",
+            "summary": "1 structural change(s): priority: removed"
+          },
+          "error_code": null,
+          "failure_class": "missing_required_field",
+          "latency_ms": null,
+          "message": "3 validator(s) failed: required_fields, json_schema, baseline_match",
+          "status": "failed",
+          "validators": [
+            {
+              "actual": null,
+              "expected": "category, priority",
+              "message": "missing: priority",
+              "status": "failed",
+              "type": "required_fields",
+              "validator": "required_fields"
+            },
+            {
+              "actual": null,
+              "expected": "schemas/ticket.schema.json",
+              "message": "(root): 'priority' is a required property",
+              "status": "failed",
+              "type": "json_schema",
+              "validator": "json_schema"
+            },
+            {
+              "actual": "{\"category\": \"technical\", \"summary\": \"The dashboard fails to render for the affected tenant.\"}",
+              "expected": null,
+              "message": "candidate output differs from the saved baseline",
+              "status": "failed",
+              "type": "baseline_match",
+              "validator": "baseline_match"
+            }
+          ]
+        },
+        {
+          "baseline_available": true,
+          "baseline_output": "Escalations go to the on-call engineer after 15 minutes.",
+          "candidate_output": "Escalations reach the on-call engineer after 15 minutes.",
+          "case_id": "ticket-004-contains",
+          "diff": {
+            "changed_lines": 2,
+            "diff": "--- baseline\n+++ candidate\n@@ -1 +1 @@\n-Escalations go to the on-call engineer after 15 minutes.\n+Escalations reach the on-call engineer after 15 minutes.",
+            "kind": "text",
+            "summary": "text differs in 2 line(s)"
+          },
+          "error_code": null,
+          "failure_class": "baseline_mismatch",
+          "latency_ms": null,
+          "message": "1 validator(s) failed: baseline_match",
+          "status": "failed",
+          "validators": [
+            {
+              "actual": null,
+              "expected": "on-call",
+              "message": "output contains 'on-call'",
+              "status": "passed",
+              "type": "contains",
+              "validator": "contains"
+            },
+            {
+              "actual": null,
+              "expected": "(?i)escalat\\w+",
+              "message": "pattern matched: 'Escalations'",
+              "status": "passed",
+              "type": "regex",
+              "validator": "regex"
+            },
+            {
+              "actual": "Escalations reach the on-call engineer after 15 minutes.",
+              "expected": null,
+              "message": "candidate output differs from the saved baseline",
+              "status": "failed",
+              "type": "baseline_match",
+              "validator": "baseline_match"
+            }
+          ]
+        },
+        {
+          "baseline_available": false,
+          "baseline_output": null,
+          "candidate_output": null,
+          "case_id": "ticket-005-no-baseline",
+          "diff": null,
+          "error_code": null,
+          "failure_class": "not_comparable",
+          "latency_ms": null,
+          "message": "no candidate output was recorded for this case; nothing could be evaluated",
+          "status": "not_comparable",
+          "validators": []
+        },
+        {
+          "baseline_available": false,
+          "baseline_output": null,
+          "candidate_output": "Sure! Here is the JSON: {category: billing}",
+          "case_id": "ticket-006-malformed-json",
+          "diff": null,
+          "error_code": null,
+          "failure_class": "malformed_json",
+          "latency_ms": null,
+          "message": "1 validator(s) failed: json_schema",
+          "status": "failed",
+          "validators": [
+            {
+              "actual": null,
+              "expected": "schemas/ticket.schema.json",
+              "message": "cannot apply JSON Schema: output is not valid JSON (Expecting value at line 1, column 1)",
+              "status": "failed",
+              "type": "json_schema",
+              "validator": "json_schema"
+            }
+          ]
+        }
+      ],
+      "cost_estimate_usd": null,
+      "finished_at": "2026-11-29T09:23:37.204772Z",
+      "incumbent_id": "claude-2.1",
+      "mode": "offline",
+      "notes": [
+        "Offline replay: no model provider was called. Candidate outputs came from saved responses.",
+        "1 case(s) were not comparable; their absence of failure is not a pass."
+      ],
+      "parameters": {
+        "max_tokens": 256,
+        "temperature": 0
+      },
+      "request_count": 0,
+      "run_id": "9dde77cda174",
+      "started_at": "2026-11-29T09:23:37.170872Z",
+      "status": "failed",
+      "suite_hash": "f29c4cd2e64a9b67",
+      "suite_id": "sample-migration-suite",
+      "summary": {
+        "errors": 0,
+        "failed": 3,
+        "not_comparable": 1,
+        "passed": 2,
+        "regression_rate": 0.5,
+        "total": 6
+      }
+    },
+    "suite": {
+      "case_count": 6,
+      "description": "Deterministic migration checks for the sample fixture project. Runs fully offline: candidate outputs are saved responses from an earlier candidate run.\n",
+      "path": "valid-suite.yaml",
+      "suite_hash": "f29c4cd2e64a9b67",
+      "suite_id": "sample-migration-suite"
+    }
+  },
+  "cases_summary": {
+    "total": 6,
+    "passed": 2,
+    "failed": 3,
+    "errors": 0,
+    "not_comparable": 1,
+    "regression_rate": 0.5,
+    "candidate": "claude-sonnet-4-20250514",
+    "mode": "offline"
+  },
+  "unresolved": [
+    {
+      "column": 15,
+      "confidence": "low",
+      "detection_type": "model_constant",
+      "key": "ACTIVE_MODEL",
+      "line": 6,
+      "method": "ast",
+      "model_id": null,
+      "path": "app/chatbot.py",
+      "provider": "unknown",
+      "review_state": "unresolved",
+      "snippet": "ACTIVE_MODEL = os.getenv(\"SUPPORT_CHAT_MODEL\", DEFAULT_MODEL)",
+      "value": "os.getenv('SUPPORT_CHAT_MODEL', DEFAULT_MODEL)"
+    }
+  ],
+  "notices": [],
+  "limitations": [
+    "Detection is limited to the supported patterns in docs/SUPPORTED_PATTERNS.md. Model IDs built at runtime, loaded from a database, or written in other languages are not covered.",
+    "Lifecycle facts come only from the registry entries shipped with or added to the tool. A model that has no record is reported as unknown, which is not evidence that the model is still active.",
+    "A passing migration case means the configured deterministic checks passed for that case. It does not establish semantic equivalence, latency parity, cost parity or production safety.",
+    "Cases without a saved baseline or a validator are marked not comparable rather than passed.",
+    "Provider-side model aliases, sampling and backend routing can change outputs between runs, so exact replay is not guaranteed even with identical parameters."
+  ],
+  "disclaimer": "ModelShift reports only what its configured patterns, registry entries and checks observed. A clean scan does not prove that no AI model dependency exists, and a passing migration suite does not prove behavioural equivalence, production safety, or complete coverage of the deployed application."
+}

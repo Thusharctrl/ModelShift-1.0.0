@@ -5,7 +5,7 @@ bundled fixture project, checks the curated lifecycle registry, replays saved ca
 outputs and renders the report.
 
 ```bash
-python scripts/demo.py
+python -m scripts.demo
 ```
 
 ## What the script does
@@ -23,7 +23,10 @@ Steps 5 and 6 prove the CI policy without producing artifacts. State lives in a 
 directory. By default artifacts are written to a newly created temporary directory;
 the committed files under `examples/recorded-run/` are dated reference artifacts and are
 never overwritten. Their results may differ from a fresh run with the current registry.
-Use `python scripts/demo.py --out DIR --force` only when replacement is intended.
+Use `python -m scripts.demo --out DIR --force` only when replacement is intended.
+To reproduce the committed fixture run in place, use
+`python -m scripts.demo --out examples/recorded-run --force`; generated JSON and reports
+record portable repository labels instead of machine-specific absolute paths.
 
 ## What to look at
 

@@ -3,9 +3,8 @@
 Complete, copy-paste steps. Everything here is offline except `pip install` and the
 optional `--live` provider run.
 
-> These are the standard macOS equivalents of the verified Windows run. The code and all
-> dependencies are pure Python (no native build step), but macOS execution itself was not
-> performed while building this package, so treat the first run as a smoke test.
+> The offline CLI and test suite were exercised on macOS/Python 3.15 during release
+> preparation. Python 3.11 is the minimum supported version; Linux remains untested.
 
 ## 0. What you need
 
@@ -137,7 +136,8 @@ Then run the end-to-end audit (works with just `pip install -e .`):
 python scripts/verify.py
 ```
 
-Expected: `AUDIT RESULT: 77/77 checks passed`.
+Expected: `AUDIT RESULT: 75/75 checks passed`, with warnings for unverified lifecycle
+evidence that is intentionally not counted as verified.
 
 ## 8. Optional: a live provider run
 

@@ -10,6 +10,7 @@ from modelshift import DISCLAIMER
 from modelshift.lifecycle import Registry, evaluate_findings
 from modelshift.reporting import (
     build_report_payload,
+    portable_report_payload,
     render_html,
     render_json,
     run_payload,
@@ -100,6 +101,49 @@ def test_json_report_is_parseable(sample_project, valid_suite, suites_dir):
     assert registry.registry_id == f"modelshift-curated-{registry.updated_at[:10]}"
     assert len(data["scan"]["findings"]) == 20
     assert data["migration"]["suite"]["suite_hash"]
+
+
+def test_report_paths_are_portable_in_html_and_json(
+    sample_project, valid_suite, suites_dir
+):
+    settings = Settings()
+    scan_body = _scan_body(sample_project, settings)
+    run_body = _run_body(valid_suite, suites_dir, settings)
+    scan_path = "/Users/example/project/demo-app"
+    suite_path = "/Users/example/project/suites/support-suite.yaml"
+    scan_body["repository"]["path"] = scan_path
+    scan_body["repository"]["label"] = "demo-app"
+    scan_body["scan"]["repo_path"] = scan_path
+    scan_body["scan"]["findings"][0]["path"] = "app/chatbot.py"
+    run_body["repository"]["path"] = "/Users/example/project/suites"
+    run_body["suite"]["path"] = suite_path
+
+    payload = build_report_payload(
+        scan_body=scan_body, run_body=run_body, settings=settings
+    )
+    serialized = render_json(payload)
+    html = render_html(payload)
+
+    assert payload["repository"]["path"] == "demo-app"
+    assert payload["scan"]["repo_path"] == "demo-app"
+    assert payload["scan"]["findings"][0]["path"] == "app/chatbot.py"
+    assert payload["migration"]["suite"]["path"] == "support-suite.yaml"
+    assert scan_path not in serialized + html
+    assert "/Users/example/project/suites" not in serialized + html
+    assert "demo-app" in html
+    assert scan_body["scan"]["repo_path"] == scan_path
+    assert run_body["suite"]["path"] == suite_path
+
+    portable_run = portable_report_payload(run_body)
+    assert portable_run["suite"]["path"] == "support-suite.yaml"
+    assert run_body["suite"]["path"] == suite_path
+
+    run_only = build_report_payload(
+        scan_body=None, run_body=run_body, settings=settings
+    )
+    assert run_only["repository"]["path"] == "suites"
+    assert run_only["migration"]["suite"]["path"] == "support-suite.yaml"
+    assert "/Users/example/project" not in render_json(run_only) + render_html(run_only)
 
 
 def test_html_escapes_untrusted_values(sample_project, valid_suite, suites_dir):

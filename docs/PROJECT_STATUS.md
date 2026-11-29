@@ -14,19 +14,20 @@ closed: every open product and technical decision was resolved in
 | Python CLI and dependency manifest | Delivered | `src/modelshift/`, `pyproject.toml`, `modelshift` console script |
 | Documented configuration and manifest schema with examples | Delivered | `modelshift.example.yaml`, `docs/MANIFEST.md`, `fixtures/suites/` |
 | Lifecycle registry with official URLs, excerpts and timestamps | Delivered | `src/modelshift/data/registry.json`, `docs/LIFECYCLE.md` |
-| Unit and fixture tests plus a safe example repository | Delivered | 155 tests, `fixtures/sample-project` |
+| Unit and fixture tests plus a safe example repository | Delivered | 156 tests, `fixtures/sample-project` |
 | HTML and JSON report examples from a recorded run | Delivered | `examples/recorded-run/` |
 | README with install, commands, patterns, privacy, keys, limits, demo | Delivered | `README.md` |
 | Offline end-to-end demo | Delivered | `scripts/demo.py` writes a fresh temporary artifact directory by default and refuses non-empty explicit output directories without `--force` |
 
 ## Verification performed
 
-- `pytest -q` → 155 tests passing (scanner, config parsing, lifecycle, refresh, conflicts,
+- `pytest -q` → 156 tests passing (scanner, config parsing, lifecycle, refresh, conflicts,
   manifest, validators, runner, adapters, reporting, storage, CLI exit codes, redaction,
   verification script, settings, performance).
 - Sample fixture scan → 10 files scanned, 2 skipped (secret-bearing `.env`, unsupported
   `.md`), 20 findings matching `fixtures/sample-project-expected.json`.
-- 1,000-file scan → 1.56 s measured (target: under 15 s).
+- 1,000-file scan → 1.04 s in the latest verification run on macOS/Python 3.15
+  (target: under 15 s).
 - Demo run → scan, 11 lifecycle alerts (7 critical, 4 warnings), 6 migration cases (2 passed, 3 failed,
   1 not comparable), HTML + JSON report, CI exit codes 3 and 4 confirmed.
 
@@ -38,7 +39,8 @@ closed: every open product and technical decision was resolved in
   account was used in this build.
 - Provider pricing is not modelled, so runs report request counts and latency without a
   cost estimate.
-- Verified on Windows with Python 3.12 only. macOS and Linux were not exercised here.
+- Previously verified on Windows with Python 3.12; release-preparation checks also ran on
+  macOS with Python 3.15. Linux has not been exercised.
 - Cross-source conflicts are only observable when a model's registry record and the
   disagreeing source are both present in the registry.
 

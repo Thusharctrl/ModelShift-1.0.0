@@ -3,7 +3,7 @@
 No API key, no provider call, no network access. Artifacts are written to
 ``examples/recorded-run/`` so the recorded run can be inspected and committed.
 
-Run with: python scripts/demo.py [--out DIR] [--force]
+Run with: python -m scripts.demo [--out DIR] [--force]
 """
 
 from __future__ import annotations
@@ -15,6 +15,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+from modelshift.reporting import portable_report_payload, render_json
 
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE = ROOT / "fixtures" / "sample-project"
@@ -51,7 +53,7 @@ def _readme(report: dict) -> str:
         "# Recorded example run",
         "",
         f"Generated on {report.get('generated_at')} with ModelShift {report.get('tool_version')}",
-        "by `python scripts/demo.py`.",
+        "by `python -m scripts.demo`.",
         "",
         "Fully offline: no provider calls and no network access. The scan target is",
         "`fixtures/sample-project`; candidate outputs are the saved responses in",
@@ -81,13 +83,21 @@ def _readme(report: dict) -> str:
         "## Reproduce",
         "",
         "```bash",
-        "python scripts/demo.py",
+        "python -m scripts.demo",
         "```",
         "",
         "`report.html` is self-contained; open it directly in a browser.",
         "",
     ]
     return "\n".join(lines)
+
+
+def _portable_artifact(path: Path) -> None:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    path.write_text(
+        render_json(portable_report_payload(payload)),
+        encoding="utf-8",
+    )
 
 
 def main() -> None:
@@ -151,6 +161,7 @@ def main() -> None:
                 str(out / "report.html"),
                 "--json-out",
                 str(out / "report.json"),
+                "--force",
             ]
         )
         # CI policy behaviour, without writing more artifacts.
@@ -171,6 +182,9 @@ def main() -> None:
         )
     finally:
         shutil.rmtree(state, ignore_errors=True)
+
+    for name in ("scan.json", "lifecycle.json", "run.json"):
+        _portable_artifact(out / name)
 
     report = json.loads((out / "report.json").read_text(encoding="utf-8"))
     (out / "README.md").write_text(_readme(report), encoding="utf-8")

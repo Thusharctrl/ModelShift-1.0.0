@@ -116,6 +116,10 @@ Exit codes: `0` normally, `4` under `--ci` when `failed + errors > ci.max_failed
 | `--out FILE` | `modelshift-report.html` | HTML path (or the JSON path with `--format json`). |
 | `--json-out FILE` | alongside the HTML | JSON path. |
 | `--format`, `-f` | `both` | `html`, `json` or `both`. |
+| `--force` | off | Allow overwriting existing report artifacts. |
+
+Report JSON uses a portable repository label and suite filename in place of
+machine-specific absolute paths. The local state store retains its original paths.
 
 Exit codes: `0` on success, `2` when there is nothing stored yet or an ID is unknown.
 

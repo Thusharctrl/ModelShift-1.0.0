@@ -158,8 +158,7 @@ change the exit code.
 
 **Decision:** report measured numbers, not targets. The 1,000-file scan target (15 s) is
 asserted and printed by `tests/test_performance.py`; measured 1.32 s on Windows/Python 3.12
-for this build. macOS/Linux are expected to work (pure-Python dependencies, pathlib,
-portable SQLite) but were not exercised here.
+and 1.04 s on macOS/Python 3.15 during final release verification. Linux remains untested.
 
 **Enforced by:** `tests/test_performance.py`; this limitation is repeated in the README.
 
@@ -178,7 +177,7 @@ passing.
 | Sample suite compares a candidate against a saved baseline and identifies JSON/required-field regressions | `tests/test_runner.py`, demo `run.json` |
 | Missing baseline/expected values produce not comparable, not pass | `tests/test_runner.py::test_missing_outputs_make_cases_not_comparable` |
 | HTML and JSON can be generated offline and include per-case issues, evidence and metadata | `tests/test_reporting.py`, `examples/recorded-run/` |
-| Unit tests cover scanner, registry matching, manifest validation, validators, exit codes and error handling | 155 tests across 16 files |
+| Unit tests cover scanner, registry matching, manifest validation, validators, exit codes and error handling | 156 tests across 16 files |
 | No secrets in a fixture report; offline demo needs no credentials | `tests/test_redact.py`, `tests/test_reporting.py`, demo |
 
 ## Deferred decisions (out of MVP scope)

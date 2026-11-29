@@ -1,19 +1,19 @@
 {
-  "scan_id": "5f3fbd8094e8",
-  "created_at": "2026-11-28T20:00:43.583592Z",
+  "scan_id": "16ceeae9c85f",
+  "created_at": "2026-11-29T09:23:35.878652Z",
   "tool_version": "1.0.0",
   "registry_id": null,
   "repository": {
-    "path": "C:\\Users\\jogip\\.config\\freebuff-desktop\\local-projects\\7e62b65c-4177-4391-adc3-1e15727c5aab\\fixtures\\sample-project",
+    "path": "sample-project",
     "label": "sample-project"
   },
   "scan": {
-    "scan_id": "5f3fbd8094e8",
-    "repo_path": "C:\\Users\\jogip\\.config\\freebuff-desktop\\local-projects\\7e62b65c-4177-4391-adc3-1e15727c5aab\\fixtures\\sample-project",
-    "started_at": "2026-11-28T20:00:43.583592Z",
-    "finished_at": "2026-11-28T20:00:43.583592Z",
+    "scan_id": "16ceeae9c85f",
+    "repo_path": "sample-project",
+    "started_at": "2026-11-29T09:23:35.878261Z",
+    "finished_at": "2026-11-29T09:23:35.878652Z",
     "tool_version": "1.0.0",
-    "config_hash": "b39cdf29fb08df1f",
+    "config_hash": "4a28b14a94729a19",
     "findings": [
       {
         "path": ".env.example",
@@ -304,7 +304,7 @@
       "confirmed": 13,
       "review_candidates": 3,
       "unresolved": 4,
-      "duration_ms": 9.0,
+      "duration_ms": 26.3,
       "by_provider": {
         "openai": 10,
         "anthropic": 5,
@@ -328,5 +328,5 @@
     ],
     "notices": []
   },
-  "config_hash": "b39cdf29fb08df1f"
+  "config_hash": "4a28b14a94729a19"
 }

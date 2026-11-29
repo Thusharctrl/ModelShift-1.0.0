@@ -1,0 +1,7 @@
+models:
+  conversation:
+    provider: openai
+    model: gpt-4o
+  classification:
+    provider: anthropic
+    model: claude-sonnet-4-20250514

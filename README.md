@@ -81,7 +81,7 @@ a dropped required field, a changed baseline sentence and a malformed JSON respo
 ## Reproducible demo (no API keys)
 
 ```bash
-python scripts/demo.py
+python -m scripts.demo
 ```
 
 The demo runs all four commands in temporary state and artifact directories. It never
@@ -89,6 +89,31 @@ overwrites `examples/recorded-run/`; use `--out DIR` and explicit `--force` to w
 a non-empty chosen directory. It produces `scan.json`, `lifecycle.json`, `run.json`,
 `report.html`, `report.json` and a `README.md` describing the recorded run. It exits
 non-zero if any expected exit code differs. See [docs/DEMO.md](docs/DEMO.md).
+
+## External Demo Application
+
+[demo-app/](demo-app/) is an independent synthetic customer-support application for
+demonstrating ModelShift against a separate project. It uses Python, YAML and TOML model
+references, including an environment-selected reference that remains unresolved. Its
+stubbed components make no provider API calls.
+
+From the repository root:
+
+```bash
+modelshift --state-dir .modelshift/demo-app scan ./demo-app
+modelshift --state-dir .modelshift/demo-app lifecycle check ./demo-app
+modelshift --state-dir .modelshift/demo-app test --suite fixtures/suites/valid-suite.yaml \
+  --candidate claude-sonnet-4-20250514 --incumbent claude-2.1 \
+  --outputs fixtures/suites/candidate-outputs.json
+modelshift --state-dir .modelshift/demo-app report \
+  --out examples/recorded-run/demo-report.html \
+  --json-out examples/recorded-run/demo-report.json --force
+```
+
+The report shows the scan inventory, unresolved dynamic reference, registry-backed
+lifecycle alerts with their evidence states, and the existing fixture suite's offline
+migration results. The saved candidate outputs are fixtures, not live inference results.
+See [demo-app/README.md](demo-app/README.md) for the application layout, tests and details.
 
 ## Commands and exit codes
 
@@ -174,6 +199,8 @@ rendered.
 
 An example recorded run is committed under
 [`examples/recorded-run/report.html`](examples/recorded-run/report.html).
+Reports use portable repository labels and suite filenames rather than machine-specific
+absolute paths. Internal local state retains the original paths where required.
 
 ## Configuration
 
@@ -210,20 +237,23 @@ example file. Unknown keys are an error rather than silently ignored.
 - Live adapters implement the documented OpenAI-compatible, Anthropic and Gemini request
   shapes and are covered by mocked-HTTP tests for request building, extraction, retries,
   rate limits and timeouts, but were not run against real accounts in this build. Provider pricing is not modelled, so no cost estimate is emitted.
-- Verified here on Windows with Python 3.12. The code uses only portable standard
-  library/pure-Python dependencies, but macOS and Linux were not exercised in this build.
+- Previously verified on Windows with Python 3.12; release-preparation checks also ran on
+  macOS with Python 3.15. Linux has not been exercised. The code uses portable
+  standard-library/pure-Python dependencies.
 
 ## Verification performed
 
 - `python scripts/verify.py` — end-to-end audit of every command, payload and exit code
-  (77 checks). Run it after `pip install -e .`; no dev extras needed.
-- `pytest -q` — **155 tests passing**: scanner and fixtures, configuration parsing,
+  (75 checks; two warnings report unverified lifecycle evidence). Run it after
+  `pip install -e .`; no dev extras needed.
+- `pytest -q` — **156 tests passing**: scanner and fixtures, configuration parsing,
   lifecycle matching and freshness, source refresh including failure and conflict
   handling, manifest validation, every validator, runner classification, reporting and
   redaction, storage, CLI exit codes, plus a performance test.
 - Sample fixture scan: 10 files scanned, 2 skipped, 20 findings (13 confirmed, 3 review
   candidates, 4 unresolved), matching `fixtures/sample-project-expected.json`.
-- 1,000-file scan: **1.32 s** measured on this machine (target: under 15 s).
+- 1,000-file scan: **1.04 s** in the latest verification run on macOS/Python 3.15
+  (target: under 15 s).
 - End-to-end demo: scan → lifecycle alerts → offline migration suite → HTML/JSON report,
   all offline.
 
@@ -246,7 +276,7 @@ src/modelshift/
   storage.py        SQLite state
   data/             bundled registry and report template
 fixtures/           sample project, synthetic registry, migration suites
-tests/              155 tests
+tests/              156 tests
 scripts/            demo and fixture-expectation generator
 docs/               TRD, decisions, pattern matrix, manifest, lifecycle, CLI, demo
 ```

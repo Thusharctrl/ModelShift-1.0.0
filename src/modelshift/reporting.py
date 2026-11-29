@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import uuid
 from importlib import resources
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
 from jinja2 import Environment, select_autoescape
@@ -43,6 +43,45 @@ def _truncate(value: str | None, limit: int) -> str | None:
     if value is None:
         return None
     return value if len(value) <= limit else value[: limit - 3] + "..."
+
+
+def _portable_location(path: Any, label: Any = None) -> str:
+    if (
+        isinstance(label, str)
+        and label not in {"", ".", ".."}
+        and "/" not in label
+        and "\\" not in label
+    ):
+        if not PurePosixPath(label).is_absolute() and not PureWindowsPath(label).drive:
+            return label
+    if isinstance(path, str) and path:
+        name = PurePosixPath(path.replace("\\", "/")).name
+        if name:
+            return name
+    return "unknown"
+
+
+def portable_report_payload(payload: dict[str, Any]) -> dict[str, Any]:
+    """Return a report-shaped copy with machine-specific metadata paths removed."""
+    portable = json.loads(json.dumps(payload))
+    repository = portable.get("repository")
+    if isinstance(repository, dict):
+        location = _portable_location(repository.get("path"), repository.get("label"))
+        repository["path"] = location
+        repository["label"] = location
+
+    scan = portable.get("scan")
+    if isinstance(scan, dict) and scan.get("repo_path") is not None:
+        label = repository.get("label") if isinstance(repository, dict) else None
+        scan["repo_path"] = _portable_location(scan.get("repo_path"), label)
+
+    suite = portable.get("suite")
+    if not isinstance(suite, dict):
+        migration = portable.get("migration")
+        suite = migration.get("suite") if isinstance(migration, dict) else None
+    if isinstance(suite, dict) and suite.get("path") is not None:
+        suite["path"] = _portable_location(suite.get("path"))
+    return portable
 
 
 def scan_payload(
@@ -122,7 +161,8 @@ def _prepare_run(run_body: dict[str, Any] | None, settings: Settings) -> dict[st
             case["baseline_output"] = None
             if case.get("diff"):
                 case["diff"]["diff"] = None
-    return {"run": run, "suite": run_body.get("suite", {})}
+    suite = json.loads(json.dumps(run_body.get("suite", {})))
+    return {"run": run, "suite": suite}
 
 
 def build_report_payload(
@@ -134,11 +174,12 @@ def build_report_payload(
     """Merge an optional scan record and an optional run record into a report payload."""
     scan, unresolved, severities = _prepare_scan(scan_body, settings)
     migration = _prepare_run(run_body, settings)
-    repository = (
+    repository_data = (
         (scan_body or {}).get("repository")
         or (run_body or {}).get("repository")
         or {"path": "", "label": "unknown"}
     )
+    repository = dict(repository_data)
     scan_summary = None
     if scan:
         stats = scan.get("stats", {})
@@ -184,6 +225,7 @@ def build_report_payload(
         "limitations": list(LIMITATIONS),
         "disclaimer": DISCLAIMER,
     }
+    payload = portable_report_payload(payload)
     if settings.report.redact:
         payload = redact_obj(payload)
     return payload
@@ -242,6 +284,7 @@ def write_report(
 __all__ = [
     "LIMITATIONS",
     "build_report_payload",
+    "portable_report_payload",
     "render_html",
     "render_json",
     "run_payload",

@@ -436,11 +436,11 @@ def main() -> None:
     ]
     warn(
         "unverified registry records are not counted as verified",
-        f"{len(unverified_records)} unverified record(s); "
-        f"{verified_record_count} verified record(s): "
+        f"{len(unverified_records)} unverified record(s): "
         + ", ".join(
             record.get("model_id", "<unknown>") for record in unverified_records
-        ),
+        )
+        + f"; {verified_record_count} verified record(s)",
     )
     unknown_records = [
         record

@@ -1,7 +1,7 @@
 # Recorded example run
 
-Generated on 2026-11-28T20:00:45.314801Z with ModelShift 1.0.0
-by `python scripts/demo.py`.
+Generated on 2026-11-29T09:23:38.611206Z with ModelShift 1.0.0
+by `python -m scripts.demo`.
 
 Fully offline: no provider calls and no network access. The scan target is
 `fixtures/sample-project`; candidate outputs are the saved responses in
@@ -17,7 +17,7 @@ Fully offline: no provider calls and no network access. The scan target is
 ## Results
 
 - **Scan**: 10 files scanned, 2 skipped, 20 model references (13 confirmed, 3 review candidates, 4 unresolved).
-- **Lifecycle**: 4 critical, 4 warning and 3 informational alerts.
+- **Lifecycle**: 7 critical, 4 warning and 0 informational alerts.
 - **Migration**: 6 cases -> 2 passed, 3 failed, 1 not comparable.
 
 The failures are deliberate: a dropped required field, a changed baseline sentence
@@ -26,7 +26,7 @@ and a prose response where JSON was required.
 ## Reproduce
 
 ```bash
-python scripts/demo.py
+python -m scripts.demo
 ```
 
 `report.html` is self-contained; open it directly in a browser.

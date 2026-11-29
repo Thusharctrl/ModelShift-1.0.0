@@ -1,0 +1,6 @@
+[models.summarization]
+provider = "google"
+model = "gemini-2.5-pro"
+
+[embeddings]
+dimensions = 8

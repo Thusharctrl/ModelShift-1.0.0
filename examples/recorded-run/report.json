@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "tool_version": "1.0.0",
-  "generated_at": "2026-11-28T20:00:45.314801Z",
+  "generated_at": "2026-11-29T09:23:38.611206Z",
   "repository": {
     "label": "sample-project",
-    "path": "C:\\Users\\jogip\\.config\\freebuff-desktop\\local-projects\\7e62b65c-4177-4391-adc3-1e15727c5aab\\fixtures\\sample-project"
+    "path": "sample-project"
   },
-  "registry_id": "modelshift-curated-2026-10",
-  "config_hash": "b39cdf29fb08df1f",
+  "registry_id": "modelshift-curated-2026-11-29",
+  "config_hash": "4a28b14a94729a19",
   "scan": {
     "alerts": [
       {
-        "announced_at": null,
+        "announced_at": "2025-01-21",
         "conflict": false,
         "conflict_note": null,
-        "days_until_shutdown": null,
-        "excerpt": "Anthropic's model deprecations page lists Claude 2.1 as retired and directs users to current Claude models. The shutdown date is not recorded in this snapshot.",
+        "days_until_shutdown": -496,
+        "excerpt": "July 21, 2025 | `claude-2.1` | `claude-opus-4-8`",
         "findings": [
           {
             "column": 14,
@@ -33,26 +33,65 @@
           }
         ],
         "match_kind": "exact",
-        "message": "claude-2.1 is retired (shutdown date not recorded); official replacement: claude-3-5-sonnet-20241022",
+        "message": "claude-2.1 is retired (shutdown 2025-07-21); official replacement: claude-opus-4-8",
         "model_id": "claude-2.1",
         "provider": "anthropic",
         "release_at": null,
-        "replacement_id": "claude-3-5-sonnet-20241022",
+        "replacement_id": "claude-opus-4-8",
         "review_candidates": [],
         "severity": "critical",
-        "shutdown_at": null,
+        "shutdown_at": "2025-07-21",
         "source_id": "anthropic-deprecations",
         "source_status": "ok",
-        "source_url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
         "status": "retired",
-        "verified_at": "2026-10-21T00:00:00Z"
+        "verified_at": "2026-11-29T00:00:00Z"
       },
       {
-        "announced_at": null,
+        "announced_at": "2025-08-13",
         "conflict": false,
         "conflict_note": null,
-        "days_until_shutdown": null,
-        "excerpt": "Anthropic's model deprecations page lists Claude 3 Sonnet as retired. The shutdown date is not recorded in this snapshot.",
+        "days_until_shutdown": -397,
+        "excerpt": "October 28, 2025 | `claude-3-5-sonnet-20241022` | `claude-sonnet-5-5`",
+        "findings": [
+          {
+            "column": null,
+            "confidence": "high",
+            "detection_type": "config_key",
+            "key": "model_name",
+            "line": 6,
+            "method": "config_parser",
+            "model_id": "claude-3-5-sonnet-20241022",
+            "path": "config/settings.yaml",
+            "provider": "anthropic",
+            "review_state": "confirmed",
+            "snippet": "model_name: claude-3-5-sonnet-20241022",
+            "value": "claude-3-5-sonnet-20241022"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "claude-3-5-sonnet-20241022 is retired (shutdown 2025-10-28); official replacement: claude-sonnet-5-5",
+        "model_id": "claude-3-5-sonnet-20241022",
+        "provider": "anthropic",
+        "release_at": null,
+        "replacement_id": "claude-sonnet-5-5",
+        "review_candidates": [
+          "claude-3-sonnet-20240229"
+        ],
+        "severity": "critical",
+        "shutdown_at": "2025-10-28",
+        "source_id": "anthropic-deprecations",
+        "source_status": "ok",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "status": "retired",
+        "verified_at": "2026-11-29T00:00:00Z"
+      },
+      {
+        "announced_at": "2025-01-21",
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": -496,
+        "excerpt": "July 21, 2025 | `claude-3-sonnet-20240229` | `claude-sonnet-5-5`",
         "findings": [
           {
             "column": 15,
@@ -70,67 +109,141 @@
           }
         ],
         "match_kind": "exact",
-        "message": "claude-3-sonnet-20240229 is retired (shutdown date not recorded); official replacement: claude-3-5-sonnet-20241022",
+        "message": "claude-3-sonnet-20240229 is retired (shutdown 2025-07-21); official replacement: claude-sonnet-5-5",
         "model_id": "claude-3-sonnet-20240229",
         "provider": "anthropic",
         "release_at": null,
-        "replacement_id": "claude-3-5-sonnet-20241022",
+        "replacement_id": "claude-sonnet-5-5",
         "review_candidates": [
           "claude-3-5-sonnet-20241022"
         ],
         "severity": "critical",
-        "shutdown_at": null,
+        "shutdown_at": "2025-07-21",
         "source_id": "anthropic-deprecations",
         "source_status": "ok",
-        "source_url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
         "status": "retired",
-        "verified_at": "2026-10-21T00:00:00Z"
+        "verified_at": "2026-11-29T00:00:00Z"
       },
       {
-        "announced_at": null,
+        "announced_at": "2026-04-14",
         "conflict": false,
         "conflict_note": null,
-        "days_until_shutdown": null,
-        "excerpt": "Google's Gemini API deprecations page lists gemini-1.0-pro among shut-down models and names newer Gemini models as replacements. The shutdown date is not recorded in this snapshot.",
+        "days_until_shutdown": -167,
+        "excerpt": "`claude-sonnet-4-20250514` | Retired | April 14, 2026 | June 15, 2026",
         "findings": [
           {
-            "column": 30,
+            "column": null,
             "confidence": "high",
-            "detection_type": "positional_model_arg",
-            "key": null,
-            "line": 7,
-            "method": "ast",
-            "model_id": "gemini-1.0-pro",
-            "path": "app/gemini_client.py",
-            "provider": "google",
+            "detection_type": "env_example",
+            "key": "ANTHROPIC_MODEL",
+            "line": 4,
+            "method": "env_parser",
+            "model_id": "claude-sonnet-4-20250514",
+            "path": ".env.example",
+            "provider": "anthropic",
             "review_state": "confirmed",
-            "snippet": "model = genai.GenerativeModel(\"gemini-1.0-pro\")",
-            "value": "gemini-1.0-pro"
+            "snippet": "ANTHROPIC_MODEL=claude-sonnet-4-20250514",
+            "value": "claude-sonnet-4-20250514"
           }
         ],
         "match_kind": "exact",
-        "message": "gemini-1.0-pro is retired (shutdown date not recorded); official replacement: gemini-2.0-flash",
-        "model_id": "gemini-1.0-pro",
-        "provider": "google",
+        "message": "claude-sonnet-4-20250514 is retired (shutdown 2026-06-15); no verified official source for this record",
+        "model_id": "claude-sonnet-4-20250514",
+        "provider": "anthropic",
         "release_at": null,
-        "replacement_id": "gemini-2.0-flash",
+        "replacement_id": null,
+        "review_candidates": [],
+        "severity": "critical",
+        "shutdown_at": "2026-06-15",
+        "source_id": "anthropic-deprecations",
+        "source_status": "unverified",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "status": "retired",
+        "verified_at": "2026-11-29T00:00:00Z"
+      },
+      {
+        "announced_at": "2026-04-22",
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": -37,
+        "excerpt": "Oct 23, 2026 | `gpt-3.5-turbo-0125`, `gpt-3.5-turbo` | `gpt-5.6-terra` | Apr 22, 2026",
+        "findings": [
+          {
+            "column": null,
+            "confidence": "high",
+            "detection_type": "config_key",
+            "key": "model",
+            "line": 3,
+            "method": "config_parser",
+            "model_id": "gpt-3.5-turbo",
+            "path": "config/settings.yaml",
+            "provider": "openai",
+            "review_state": "confirmed",
+            "snippet": "model: gpt-3.5-turbo",
+            "value": "gpt-3.5-turbo"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "gpt-3.5-turbo is retired (shutdown 2026-10-23); official replacement: gpt-5.6-terra",
+        "model_id": "gpt-3.5-turbo",
+        "provider": "openai",
+        "release_at": null,
+        "replacement_id": "gpt-5.6-terra",
+        "review_candidates": [],
+        "severity": "critical",
+        "shutdown_at": "2026-10-23",
+        "source_id": "openai-deprecations",
+        "source_status": "ok",
+        "source_url": "https://developers.openai.com/api/docs/deprecations",
+        "status": "retired",
+        "verified_at": "2026-11-29T00:00:00Z"
+      },
+      {
+        "announced_at": "2026-04-22",
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": -37,
+        "excerpt": "Oct 23, 2026 | `gpt-4-0613`, `gpt-4` | `gpt-5.6-sol` | Apr 22, 2026",
+        "findings": [
+          {
+            "column": 14,
+            "confidence": "high",
+            "detection_type": "sdk_call",
+            "key": "model",
+            "line": 15,
+            "method": "ast",
+            "model_id": "gpt-4",
+            "path": "app/openai_client.py",
+            "provider": "openai",
+            "review_state": "confirmed",
+            "snippet": "model=\"gpt-4\",",
+            "value": "gpt-4"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "gpt-4 is retired (shutdown 2026-10-23); official replacement: gpt-5.6-sol",
+        "model_id": "gpt-4",
+        "provider": "openai",
+        "release_at": null,
+        "replacement_id": "gpt-5.6-sol",
         "review_candidates": [
-          "gemini-1.5-pro"
+          "gpt-4o"
         ],
         "severity": "critical",
-        "shutdown_at": null,
-        "source_id": "gemini-deprecations",
+        "shutdown_at": "2026-10-23",
+        "source_id": "openai-deprecations",
         "source_status": "ok",
-        "source_url": "https://ai.google.dev/gemini-api/docs/deprecations",
+        "source_url": "https://developers.openai.com/api/docs/deprecations",
         "status": "retired",
-        "verified_at": "2026-10-21T00:00:00Z"
+        "verified_at": "2026-11-29T00:00:00Z"
       },
       {
         "announced_at": null,
         "conflict": false,
         "conflict_note": null,
-        "days_until_shutdown": -1059,
-        "excerpt": "OpenAI's deprecations page records text-davinci-003 as shut down on 2024-01-04, with gpt-3.5-turbo-instruct given as the instruction-following replacement.",
+        "days_until_shutdown": -1060,
+        "excerpt": "Jan 4, 2024 | `text-davinci-003` | `gpt-3.5-turbo-instruct` | Jul 6, 2023",
         "findings": [
           {
             "column": 14,
@@ -162,65 +275,65 @@
           }
         ],
         "match_kind": "exact",
-        "message": "text-davinci-003 is retired (shutdown 2024-01-04); official replacement: gpt-3.5-turbo-instruct",
+        "message": "text-davinci-003 is retired (shutdown 2024-01-04); no verified official source for this record",
         "model_id": "text-davinci-003",
         "provider": "openai",
         "release_at": null,
-        "replacement_id": "gpt-3.5-turbo-instruct",
+        "replacement_id": null,
         "review_candidates": [],
         "severity": "critical",
         "shutdown_at": "2024-01-04",
         "source_id": "openai-deprecations",
-        "source_status": "ok",
+        "source_status": "unverified",
         "source_url": "https://developers.openai.com/api/docs/deprecations",
         "status": "retired",
-        "verified_at": "2026-10-21T00:00:00Z"
+        "verified_at": "2026-11-29T00:00:00Z"
       },
       {
         "announced_at": null,
         "conflict": false,
         "conflict_note": null,
         "days_until_shutdown": null,
-        "excerpt": "Anthropic's deprecations page lists Claude 3.5 Sonnet as a legacy model with newer Claude models recommended for new work. No shutdown date is stated in the captured snapshot.",
+        "excerpt": null,
         "findings": [
           {
-            "column": null,
+            "column": 30,
             "confidence": "high",
-            "detection_type": "config_key",
-            "key": "model_name",
-            "line": 6,
-            "method": "config_parser",
-            "model_id": "claude-3-5-sonnet-20241022",
-            "path": "config/settings.yaml",
-            "provider": "anthropic",
+            "detection_type": "positional_model_arg",
+            "key": null,
+            "line": 7,
+            "method": "ast",
+            "model_id": "gemini-1.0-pro",
+            "path": "app/gemini_client.py",
+            "provider": "google",
             "review_state": "confirmed",
-            "snippet": "model_name: claude-3-5-sonnet-20241022",
-            "value": "claude-3-5-sonnet-20241022"
+            "snippet": "model = genai.GenerativeModel(\"gemini-1.0-pro\")",
+            "value": "gemini-1.0-pro"
           }
         ],
         "match_kind": "exact",
-        "message": "claude-3-5-sonnet-20241022 is deprecated; official replacement: claude-sonnet-4-20250514",
-        "model_id": "claude-3-5-sonnet-20241022",
-        "provider": "anthropic",
+        "message": "gemini-1.0-pro has unknown lifecycle status in the registry; no verified official source for this record",
+        "model_id": "gemini-1.0-pro",
+        "provider": "google",
         "release_at": null,
-        "replacement_id": "claude-sonnet-4-20250514",
+        "replacement_id": null,
         "review_candidates": [
-          "claude-3-sonnet-20240229"
+          "gemini-1.5-pro"
         ],
         "severity": "warning",
         "shutdown_at": null,
-        "source_id": "anthropic-deprecations",
-        "source_status": "ok",
-        "source_url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
-        "status": "deprecated",
-        "verified_at": "2026-10-21T00:00:00Z"
+        "source_id": "gemini-deprecations",
+        "source_status": "unverified",
+        "source_url": "https://ai.google.dev/gemini-api/docs/deprecations",
+        "status": "unknown",
+        "verified_at": null
       },
       {
         "announced_at": null,
         "conflict": false,
         "conflict_note": null,
         "days_until_shutdown": null,
-        "excerpt": "Google's deprecations page marks Gemini 1.5 models as deprecated with a later shutdown announced in the page. No date is captured in this snapshot.",
+        "excerpt": null,
         "findings": [
           {
             "column": null,
@@ -252,11 +365,11 @@
           }
         ],
         "match_kind": "exact",
-        "message": "gemini-1.5-pro is deprecated; official replacement: gemini-2.5-pro",
+        "message": "gemini-1.5-pro has unknown lifecycle status in the registry; no verified official source for this record",
         "model_id": "gemini-1.5-pro",
         "provider": "google",
         "release_at": null,
-        "replacement_id": "gemini-2.5-pro",
+        "replacement_id": null,
         "review_candidates": [
           "gemini-1.0-pro",
           "gemini-2.5-pro"
@@ -264,130 +377,17 @@
         "severity": "warning",
         "shutdown_at": null,
         "source_id": "gemini-deprecations",
-        "source_status": "ok",
+        "source_status": "unverified",
         "source_url": "https://ai.google.dev/gemini-api/docs/deprecations",
-        "status": "deprecated",
-        "verified_at": "2026-10-21T00:00:00Z"
+        "status": "unknown",
+        "verified_at": null
       },
       {
         "announced_at": null,
         "conflict": false,
         "conflict_note": null,
         "days_until_shutdown": null,
-        "excerpt": "The captured deprecations page lists gpt-3.5-turbo among legacy chat models and recommends newer small models for cost-sensitive work. No shutdown date is stated in the captured snapshot.",
-        "findings": [
-          {
-            "column": null,
-            "confidence": "high",
-            "detection_type": "config_key",
-            "key": "model",
-            "line": 3,
-            "method": "config_parser",
-            "model_id": "gpt-3.5-turbo",
-            "path": "config/settings.yaml",
-            "provider": "openai",
-            "review_state": "confirmed",
-            "snippet": "model: gpt-3.5-turbo",
-            "value": "gpt-3.5-turbo"
-          }
-        ],
-        "match_kind": "exact",
-        "message": "gpt-3.5-turbo is deprecated; official replacement: gpt-4o-mini",
-        "model_id": "gpt-3.5-turbo",
-        "provider": "openai",
-        "release_at": null,
-        "replacement_id": "gpt-4o-mini",
-        "review_candidates": [],
-        "severity": "warning",
-        "shutdown_at": null,
-        "source_id": "openai-deprecations",
-        "source_status": "ok",
-        "source_url": "https://developers.openai.com/api/docs/deprecations",
-        "status": "deprecated",
-        "verified_at": "2026-10-21T00:00:00Z"
-      },
-      {
-        "announced_at": null,
-        "conflict": false,
-        "conflict_note": null,
-        "days_until_shutdown": null,
-        "excerpt": "OpenAI's deprecations page groups the original gpt-4 model with legacy models and points new work at newer GPT-4 family models. No shutdown date is stated in the captured snapshot.",
-        "findings": [
-          {
-            "column": 14,
-            "confidence": "high",
-            "detection_type": "sdk_call",
-            "key": "model",
-            "line": 15,
-            "method": "ast",
-            "model_id": "gpt-4",
-            "path": "app/openai_client.py",
-            "provider": "openai",
-            "review_state": "confirmed",
-            "snippet": "model=\"gpt-4\",",
-            "value": "gpt-4"
-          }
-        ],
-        "match_kind": "exact",
-        "message": "gpt-4 is deprecated; official replacement: gpt-4.1",
-        "model_id": "gpt-4",
-        "provider": "openai",
-        "release_at": null,
-        "replacement_id": "gpt-4.1",
-        "review_candidates": [
-          "gpt-4o"
-        ],
-        "severity": "warning",
-        "shutdown_at": null,
-        "source_id": "openai-deprecations",
-        "source_status": "ok",
-        "source_url": "https://developers.openai.com/api/docs/deprecations",
-        "status": "deprecated",
-        "verified_at": "2026-10-21T00:00:00Z"
-      },
-      {
-        "announced_at": null,
-        "conflict": false,
-        "conflict_note": null,
-        "days_until_shutdown": null,
-        "excerpt": "The captured Anthropic deprecations page lists no retirement for claude-sonnet-4-20250514.",
-        "findings": [
-          {
-            "column": null,
-            "confidence": "high",
-            "detection_type": "env_example",
-            "key": "ANTHROPIC_MODEL",
-            "line": 4,
-            "method": "env_parser",
-            "model_id": "claude-sonnet-4-20250514",
-            "path": ".env.example",
-            "provider": "anthropic",
-            "review_state": "confirmed",
-            "snippet": "ANTHROPIC_MODEL=claude-sonnet-4-20250514",
-            "value": "claude-sonnet-4-20250514"
-          }
-        ],
-        "match_kind": "exact",
-        "message": "claude-sonnet-4-20250514 is active according to the recorded source",
-        "model_id": "claude-sonnet-4-20250514",
-        "provider": "anthropic",
-        "release_at": null,
-        "replacement_id": null,
-        "review_candidates": [],
-        "severity": "info",
-        "shutdown_at": null,
-        "source_id": "anthropic-deprecations",
-        "source_status": "ok",
-        "source_url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
-        "status": "active",
-        "verified_at": "2026-10-21T00:00:00Z"
-      },
-      {
-        "announced_at": null,
-        "conflict": false,
-        "conflict_note": null,
-        "days_until_shutdown": null,
-        "excerpt": "The captured OpenAI deprecation page lists no shutdown for gpt-4o.",
+        "excerpt": null,
         "findings": [
           {
             "column": null,
@@ -405,7 +405,7 @@
           }
         ],
         "match_kind": "exact",
-        "message": "gpt-4o is active according to the recorded source",
+        "message": "gpt-4o has unknown lifecycle status in the registry; no verified official source for this record",
         "model_id": "gpt-4o",
         "provider": "openai",
         "release_at": null,
@@ -413,20 +413,20 @@
         "review_candidates": [
           "gpt-4"
         ],
-        "severity": "info",
+        "severity": "warning",
         "shutdown_at": null,
         "source_id": "openai-deprecations",
-        "source_status": "ok",
+        "source_status": "unverified",
         "source_url": "https://developers.openai.com/api/docs/deprecations",
-        "status": "active",
-        "verified_at": "2026-10-21T00:00:00Z"
+        "status": "unknown",
+        "verified_at": null
       },
       {
         "announced_at": null,
         "conflict": false,
         "conflict_note": null,
         "days_until_shutdown": null,
-        "excerpt": "The captured OpenAI deprecation page lists no shutdown for gpt-4o-mini.",
+        "excerpt": null,
         "findings": [
           {
             "column": 17,
@@ -472,22 +472,22 @@
           }
         ],
         "match_kind": "exact",
-        "message": "gpt-4o-mini is active according to the recorded source",
+        "message": "gpt-4o-mini has unknown lifecycle status in the registry; no verified official source for this record",
         "model_id": "gpt-4o-mini",
         "provider": "openai",
         "release_at": null,
         "replacement_id": null,
         "review_candidates": [],
-        "severity": "info",
+        "severity": "warning",
         "shutdown_at": null,
         "source_id": "openai-deprecations",
-        "source_status": "ok",
+        "source_status": "unverified",
         "source_url": "https://developers.openai.com/api/docs/deprecations",
-        "status": "active",
-        "verified_at": "2026-10-21T00:00:00Z"
+        "status": "unknown",
+        "verified_at": null
       }
     ],
-    "config_hash": "b39cdf29fb08df1f",
+    "config_hash": "4a28b14a94729a19",
     "findings": [
       {
         "column": null,
@@ -770,10 +770,10 @@
         "value": "claude-3-5-sonnet-20241022"
       }
     ],
-    "finished_at": "2026-11-28T20:00:44.178963Z",
+    "finished_at": "2026-11-29T09:23:36.782340Z",
     "notices": [],
-    "repo_path": "C:\\Users\\jogip\\.config\\freebuff-desktop\\local-projects\\7e62b65c-4177-4391-adc3-1e15727c5aab\\fixtures\\sample-project",
-    "scan_id": "536e109bbfa9",
+    "repo_path": "sample-project",
+    "scan_id": "66fcfbdf6a3c",
     "skipped": [],
     "skipped_examples": [
       ".env (secret-bearing file)",
@@ -783,7 +783,7 @@
       "secret-bearing file": 1,
       "unsupported file type": 1
     },
-    "started_at": "2026-11-28T20:00:44.178963Z",
+    "started_at": "2026-11-29T09:23:36.782013Z",
     "stats": {
       "by_provider": {
         "anthropic": 5,
@@ -793,12 +793,11 @@
         "unknown": 1
       },
       "by_status": {
-        "active": 3,
-        "deprecated": 4,
-        "retired": 4
+        "retired": 7,
+        "unknown": 4
       },
       "confirmed": 13,
-      "duration_ms": 7.1,
+      "duration_ms": 20.2,
       "files_scanned": 10,
       "files_skipped": 2,
       "findings": 20,
@@ -811,19 +810,19 @@
     ]
   },
   "scan_summary": {
-    "scan_id": "536e109bbfa9",
-    "scanned_at": "2026-11-28T20:00:44.178963Z",
+    "scan_id": "66fcfbdf6a3c",
+    "scanned_at": "2026-11-29T09:23:36.782340Z",
     "files_scanned": 10,
     "files_skipped": 2,
     "findings": 20,
     "confirmed": 13,
     "review_candidates": 3,
     "unresolved": 4,
-    "duration_ms": 7.1,
+    "duration_ms": 20.2,
     "alerts": {
-      "critical": 4,
+      "critical": 7,
       "warning": 4,
-      "info": 3
+      "info": 0
     }
   },
   "migration": {
@@ -1018,7 +1017,7 @@
         }
       ],
       "cost_estimate_usd": null,
-      "finished_at": "2026-11-28T20:00:44.763659Z",
+      "finished_at": "2026-11-29T09:23:37.745079Z",
       "incumbent_id": "claude-2.1",
       "mode": "offline",
       "notes": [
@@ -1030,8 +1029,8 @@
         "temperature": 0
       },
       "request_count": 0,
-      "run_id": "42a037ad025d",
-      "started_at": "2026-11-28T20:00:44.763111Z",
+      "run_id": "0d56bd4f2062",
+      "started_at": "2026-11-29T09:23:37.709921Z",
       "status": "failed",
       "suite_hash": "f29c4cd2e64a9b67",
       "suite_id": "sample-migration-suite",
@@ -1047,7 +1046,7 @@
     "suite": {
       "case_count": 6,
       "description": "Deterministic migration checks for the sample fixture project. Runs fully offline: candidate outputs are saved responses from an earlier candidate run.\n",
-      "path": "C:\\Users\\jogip\\.config\\freebuff-desktop\\local-projects\\7e62b65c-4177-4391-adc3-1e15727c5aab\\fixtures\\suites\\valid-suite.yaml",
+      "path": "valid-suite.yaml",
       "suite_hash": "f29c4cd2e64a9b67",
       "suite_id": "sample-migration-suite"
     }

@@ -1,13 +1,13 @@
 {
-  "run_id": "42a037ad025d",
-  "created_at": "2026-11-28T20:00:44.763659Z",
+  "run_id": "0d56bd4f2062",
+  "created_at": "2026-11-29T09:23:37.745079Z",
   "tool_version": "1.0.0",
   "repository": {
-    "path": "C:\\Users\\jogip\\.config\\freebuff-desktop\\local-projects\\7e62b65c-4177-4391-adc3-1e15727c5aab\\fixtures\\suites",
+    "path": "suites",
     "label": "suites"
   },
   "run": {
-    "run_id": "42a037ad025d",
+    "run_id": "0d56bd4f2062",
     "suite_id": "sample-migration-suite",
     "suite_hash": "f29c4cd2e64a9b67",
     "mode": "offline",
@@ -17,8 +17,8 @@
       "temperature": 0,
       "max_tokens": 256
     },
-    "started_at": "2026-11-28T20:00:44.763111Z",
-    "finished_at": "2026-11-28T20:00:44.763659Z",
+    "started_at": "2026-11-29T09:23:37.709921Z",
+    "finished_at": "2026-11-29T09:23:37.745079Z",
     "request_count": 0,
     "cost_estimate_usd": null,
     "status": "failed",
@@ -226,9 +226,9 @@
   "suite": {
     "suite_id": "sample-migration-suite",
     "suite_hash": "f29c4cd2e64a9b67",
-    "path": "C:\\Users\\jogip\\.config\\freebuff-desktop\\local-projects\\7e62b65c-4177-4391-adc3-1e15727c5aab\\fixtures\\suites\\valid-suite.yaml",
+    "path": "valid-suite.yaml",
     "case_count": 6,
     "description": "Deterministic migration checks for the sample fixture project. Runs fully offline: candidate outputs are saved responses from an earlier candidate run.\n"
   },
-  "config_hash": "b39cdf29fb08df1f"
+  "config_hash": "4a28b14a94729a19"
 }
