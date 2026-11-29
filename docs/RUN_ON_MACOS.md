@@ -76,9 +76,13 @@ script directly: `.venv/bin/modelshift --version`.
 ## 5. Run the offline demo (no API keys, no network)
 
 ```bash
-python scripts/demo.py
-open examples/recorded-run/report.html
+python -m scripts.demo --out .modelshift-demo
+open .modelshift-demo/report.html
 ```
+
+The demo writes its artifacts to `.modelshift-demo` in this walkthrough. To rerun it in
+that non-empty directory, add `--force`; the demo's temporary state directory is removed
+when it finishes.
 
 Expected end of output:
 
@@ -123,11 +127,11 @@ modelshift lifecycle check ~/code/my-project --ci
 ## 7. Run the test suite (optional)
 
 ```bash
-pip install -e ".[dev]"
-pytest -q
+python -m pip install -e ".[dev]"
+python -m pytest -q
 ```
 
-Expected: `146 passed`. One test generates 1,000 files and asserts the scan finishes in
+Expected: `156 passed`. One test generates 1,000 files and asserts the scan finishes in
 under 15 seconds; on Apple Silicon it typically runs in about a second.
 
 Then run the end-to-end audit (works with just `pip install -e .`):
@@ -177,7 +181,10 @@ modelshift report --out artifacts/modelshift-report.html
 | `.modelshift/registry.json` | refreshed registry (created by `lifecycle refresh`) |
 | `modelshift-report.html` / `.json` | report output you asked for |
 
-Nothing is written outside the project except the venv and pip cache. There is no telemetry.
+With the explicit demo output path in step 5, generated demo artifacts are in
+`.modelshift-demo`. Without `--out`, the demo writes artifacts to a new temporary directory
+and prints its path; its temporary state directory is removed when it finishes. Pip may
+also use its normal cache outside the project. There is no telemetry.
 
 Reset everything:
 
@@ -195,7 +202,7 @@ rm -rf .modelshift .venv modelshift-report.html modelshift-report.json
 | `modelshift: command not found` | Activate the venv (`source .venv/bin/activate`) or use `.venv/bin/modelshift`. |
 | `ERROR: Package 'modelshift' requires a different Python` | You are on 3.10 or older. Use `python3.12 -m venv .venv`. |
 | `ssl.SSLCertVerificationError` during pip | Update pip (`python -m pip install -U pip`); on managed Macs, set your corporate certificate bundle instead of disabling TLS. |
-| `zsh: no matches found: -.[dev]` | Quote the extra: `pip install -e ".[dev]"`. |
+| `zsh: no matches found: .[dev]` | Quote the extra: `pip install -e ".[dev]"`. |
 | Report opens but links look plain | Evidence URLs are external official pages; the report itself has no external assets. |
 | `lifecycle check --ci` exits 3 | Working as intended: the fixture contains retired models. Drop `--ci` for a non-breaking run. |
 | `test --ci` exits 4 | Working as intended: the fixture suite has deliberate regressions. |
