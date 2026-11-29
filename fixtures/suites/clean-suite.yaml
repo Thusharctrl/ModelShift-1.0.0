@@ -1,0 +1,19 @@
+suite_version: 1
+suite_id: clean-suite
+description: Small suite where every configured check passes.
+cases:
+  - case_id: smoke-exact
+    input: "Say OK"
+    candidate_output:
+      text: "OK"
+    validators:
+      - type: exact
+        expected: "OK"
+  - case_id: smoke-json
+    input: "Return {\"ok\": true}"
+    candidate_output:
+      text: '{"ok": true}'
+    validators:
+      - type: json_valid
+      - type: required_fields
+        fields: [ok]

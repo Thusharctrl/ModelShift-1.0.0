@@ -1,0 +1,21 @@
+{
+  "registry": "acme",
+  "models": [
+    {
+      "model_id": "acme-legacy-1000",
+      "status": "retired",
+      "announced_at": "2025-12-01",
+      "shutdown_at": "2026-01-15",
+      "replacement_id": "acme-modern-2",
+      "excerpt": "acme-legacy-1000 was retired on 2026-01-15; use acme-modern-2 instead."
+    },
+    {
+      "model_id": "acme-scheduled-500",
+      "status": "retired",
+      "announced_at": "2026-06-01",
+      "shutdown_at": "2026-11-20",
+      "replacement_id": "acme-modern-2",
+      "excerpt": "acme-scheduled-500 was shut down on 2026-11-20."
+    }
+  ]
+}

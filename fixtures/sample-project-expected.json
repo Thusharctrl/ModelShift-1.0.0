@@ -1,0 +1,198 @@
+{
+  "description": "Ground truth for fixtures/sample-project. Regenerate with python scripts/derive_expected_findings.py after an intentional detection change.",
+  "files_scanned": 10,
+  "skipped_reasons": {
+    "secret-bearing file": 1,
+    "unsupported file type": 1
+  },
+  "negative_paths": [
+    "app/negatives.py"
+  ],
+  "never_scanned_paths": [
+    ".env",
+    "node_modules/vendor-sdk/index.py",
+    ".venv/lib/python3.12/site-packages/vendor.py"
+  ],
+  "findings": [
+    {
+      "path": ".env.example",
+      "line": 3,
+      "model_id": "gpt-4o",
+      "value": "gpt-4o",
+      "detection_type": "env_example",
+      "provider": "openai",
+      "review_state": "confirmed"
+    },
+    {
+      "path": ".env.example",
+      "line": 4,
+      "model_id": "claude-sonnet-4-20250514",
+      "value": "claude-sonnet-4-20250514",
+      "detection_type": "env_example",
+      "provider": "anthropic",
+      "review_state": "confirmed"
+    },
+    {
+      "path": ".env.example",
+      "line": 5,
+      "model_id": null,
+      "value": "support-bot-prod",
+      "detection_type": "env_example",
+      "provider": "azure_openai",
+      "review_state": "review_candidate"
+    },
+    {
+      "path": "app/anthropic_client.py",
+      "line": 5,
+      "model_id": "claude-3-sonnet-20240229",
+      "value": "claude-3-sonnet-20240229",
+      "detection_type": "model_constant",
+      "provider": "anthropic",
+      "review_state": "confirmed"
+    },
+    {
+      "path": "app/anthropic_client.py",
+      "line": 11,
+      "model_id": "claude-2.1",
+      "value": "claude-2.1",
+      "detection_type": "sdk_call",
+      "provider": "anthropic",
+      "review_state": "confirmed"
+    },
+    {
+      "path": "app/anthropic_client.py",
+      "line": 20,
+      "model_id": null,
+      "value": "CLAUDE_MODEL",
+      "detection_type": "sdk_call",
+      "provider": "anthropic",
+      "review_state": "unresolved"
+    },
+    {
+      "path": "app/dynamic.py",
+      "line": 9,
+      "model_id": "gpt-4o-mini",
+      "value": "gpt-4o-mini",
+      "detection_type": "model_constant",
+      "provider": "openai",
+      "review_state": "review_candidate"
+    },
+    {
+      "path": "app/dynamic.py",
+      "line": 9,
+      "model_id": null,
+      "value": "os.environ.get('OPENAI_MODEL', 'gpt-4o-mini')",
+      "detection_type": "model_constant",
+      "provider": "unknown",
+      "review_state": "unresolved"
+    },
+    {
+      "path": "app/dynamic.py",
+      "line": 14,
+      "model_id": "gpt-4o-mini",
+      "value": "gpt-4o-mini",
+      "detection_type": "model_constant",
+      "provider": "openai",
+      "review_state": "review_candidate"
+    },
+    {
+      "path": "app/dynamic.py",
+      "line": 14,
+      "model_id": null,
+      "value": "os.getenv('OPENAI_MODEL', 'gpt-4o-mini')",
+      "detection_type": "sdk_call",
+      "provider": "openai",
+      "review_state": "unresolved"
+    },
+    {
+      "path": "app/gemini_client.py",
+      "line": 7,
+      "model_id": "gemini-1.0-pro",
+      "value": "gemini-1.0-pro",
+      "detection_type": "positional_model_arg",
+      "provider": "google",
+      "review_state": "confirmed"
+    },
+    {
+      "path": "app/openai_client.py",
+      "line": 15,
+      "model_id": "gpt-4",
+      "value": "gpt-4",
+      "detection_type": "sdk_call",
+      "provider": "openai",
+      "review_state": "confirmed"
+    },
+    {
+      "path": "app/openai_client.py",
+      "line": 27,
+      "model_id": "text-davinci-003",
+      "value": "text-davinci-003",
+      "detection_type": "sdk_call",
+      "provider": "openai",
+      "review_state": "confirmed"
+    },
+    {
+      "path": "app/runtime_config.py",
+      "line": 7,
+      "model_id": "gpt-4o-mini",
+      "value": "gpt-4o-mini",
+      "detection_type": "string_literal",
+      "provider": "openai",
+      "review_state": "confirmed"
+    },
+    {
+      "path": "app/runtime_config.py",
+      "line": 12,
+      "model_id": null,
+      "value": "settings['model']",
+      "detection_type": "sdk_call",
+      "provider": "openai",
+      "review_state": "unresolved"
+    },
+    {
+      "path": "config/app.json",
+      "line": 4,
+      "model_id": "text-davinci-003",
+      "value": "text-davinci-003",
+      "detection_type": "config_key",
+      "provider": "openai",
+      "review_state": "confirmed"
+    },
+    {
+      "path": "config/service.toml",
+      "line": 2,
+      "model_id": "gemini-1.5-pro",
+      "value": "gemini-1.5-pro",
+      "detection_type": "config_key",
+      "provider": "google",
+      "review_state": "confirmed"
+    },
+    {
+      "path": "config/service.toml",
+      "line": 6,
+      "model_id": "gemini-1.5-pro",
+      "value": "gemini-1.5-pro",
+      "detection_type": "config_key",
+      "provider": "google",
+      "review_state": "confirmed"
+    },
+    {
+      "path": "config/settings.yaml",
+      "line": 3,
+      "model_id": "gpt-3.5-turbo",
+      "value": "gpt-3.5-turbo",
+      "detection_type": "config_key",
+      "provider": "openai",
+      "review_state": "confirmed"
+    },
+    {
+      "path": "config/settings.yaml",
+      "line": 6,
+      "model_id": "claude-3-5-sonnet-20241022",
+      "value": "claude-3-5-sonnet-20241022",
+      "detection_type": "config_key",
+      "provider": "anthropic",
+      "review_state": "confirmed"
+    }
+  ]
+}

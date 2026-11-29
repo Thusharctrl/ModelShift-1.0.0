@@ -1,0 +1,6 @@
+{
+  "ticket-001-schema": "{\"category\": \"billing\", \"priority\": \"high\", \"summary\": \"Customer was double charged for the October invoice.\"}",
+  "ticket-003-missing-field": "{\"category\": \"technical\", \"summary\": \"The dashboard fails to render for the affected tenant.\"}",
+  "ticket-004-contains": "Escalations reach the on-call engineer after 15 minutes.",
+  "ticket-006-malformed-json": "Sure! Here is the JSON: {category: billing}"
+}

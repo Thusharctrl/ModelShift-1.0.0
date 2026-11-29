@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "registry_id": "modelshift-test-fixture",
+  "updated_at": "2026-09-01T00:00:00Z",
+  "freshness_days": 90,
+  "notes": [
+    "Synthetic registry used by the test suite. Model IDs and sources are fictional; only the schema and lifecycle behaviour are under test."
+  ],
+  "records": [
+    {
+      "model_id": "acme-legacy-1000",
+      "provider": "openai",
+      "status": "retired",
+      "announced_at": "2025-12-01",
+      "shutdown_at": "2026-01-15",
+      "replacement_id": "acme-modern-2",
+      "source_url": "https://example.com/acme/deprecations",
+      "source_id": "acme-deprecations",
+      "excerpt": "acme-legacy-1000 has been retired on 2026-01-15; migrate to acme-modern-2.",
+      "verified_at": "2026-09-01T00:00:00Z",
+      "source_status": "ok"
+    },
+    {
+      "model_id": "acme-scheduled-500",
+      "provider": "openai",
+      "status": "scheduled_for_retirement",
+      "announced_at": "2026-06-01",
+      "shutdown_at": "2026-11-20",
+      "replacement_id": "acme-modern-2",
+      "source_url": "https://example.com/acme/deprecations",
+      "source_id": "acme-deprecations",
+      "excerpt": "acme-scheduled-500 will be retired on 2026-11-20.",
+      "verified_at": "2026-09-01T00:00:00Z",
+      "source_status": "ok"
+    },
+    {
+      "model_id": "acme-dropped-6",
+      "provider": "openai",
+      "status": "active",
+      "source_url": "https://example.com/acme/deprecations",
+      "source_id": "acme-deprecations",
+      "excerpt": "Synthetic record that the next refreshed snapshot no longer mentions.",
+      "verified_at": "2026-09-01T00:00:00Z",
+      "source_status": "ok"
+    },
+    {
+      "model_id": "acme-active-1",
+      "provider": "anthropic",
+      "status": "active",
+      "source_url": "https://example.com/acme/anthropic",
+      "source_id": "acme-anthropic",
+      "excerpt": "acme-active-1 is generally available.",
+      "verified_at": "2026-10-01T00:00:00Z",
+      "source_status": "ok"
+    },
+    {
+      "model_id": "acme-stale-7",
+      "provider": "google",
+      "status": "active",
+      "source_url": "https://example.com/acme/google",
+      "source_id": "acme-google",
+      "excerpt": "Old capture; must be reported as stale evidence.",
+      "verified_at": "2025-01-01T00:00:00Z",
+      "source_status": "ok"
+    },
+    {
+      "model_id": "acme-unknown-9",
+      "provider": "unknown",
+      "status": "unknown",
+      "source_url": "https://example.com/acme/unknown",
+      "source_id": "acme-unknown",
+      "verified_at": "2026-09-01T00:00:00Z",
+      "source_status": "unverified"
+    },
+    {
+      "model_id": "acme-alias-target-1",
+      "provider": "openai",
+      "status": "active",
+      "source_url": "https://example.com/acme/deprecations",
+      "source_id": "acme-deprecations",
+      "excerpt": "Canonical record reached through an alias.",
+      "verified_at": "2026-09-01T00:00:00Z",
+      "source_status": "ok"
+    },
+    {
+      "model_id": "acme-missing-4",
+      "provider": "openai",
+      "status": "active",
+      "source_url": "https://example.com/acme/missing",
+      "source_id": "acme-missing",
+      "excerpt": "Record whose snapshot file disappears, so refresh must preserve it.",
+      "verified_at": "2026-09-01T00:00:00Z",
+      "source_status": "ok"
+    },
+    {
+      "model_id": "acme-json-5",
+      "provider": "anthropic",
+      "status": "active",
+      "source_url": "https://example.com/acme/bad",
+      "source_id": "acme-json",
+      "excerpt": "Record whose structured snapshot is malformed.",
+      "verified_at": "2026-09-01T00:00:00Z",
+      "source_status": "ok"
+    }
+  ],
+  "aliases": {
+    "acme-alias-1": "acme-alias-target-1",
+    "acme-legacy-alias": "acme-legacy-1000"
+  },
+  "sources": [
+    {
+      "source_id": "acme-deprecations",
+      "url": "https://example.com/acme/deprecations",
+      "title": "ACME model deprecations (fixture)",
+      "publisher": "openai",
+      "parser": "structured_json",
+      "snapshot_path": "acme-deprecations.json",
+      "retrieved_at": "2026-09-01T00:00:00Z"
+    },
+    {
+      "source_id": "acme-missing",
+      "url": "https://example.com/acme/missing",
+      "title": "ACME missing snapshot (fixture)",
+      "publisher": "openai",
+      "parser": "html_keyword",
+      "snapshot_path": "snapshot-that-does-not-exist.html",
+      "retrieved_at": "2026-09-01T00:00:00Z"
+    },
+    {
+      "source_id": "acme-json",
+      "url": "https://example.com/acme/bad",
+      "title": "ACME malformed structured snapshot (fixture)",
+      "publisher": "anthropic",
+      "parser": "structured_json",
+      "snapshot_path": "acme-bad.json",
+      "retrieved_at": "2026-09-01T00:00:00Z"
+    }
+  ]
+}

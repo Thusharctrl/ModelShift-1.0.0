@@ -1,0 +1,70 @@
+suite_version: 1
+suite_id: sample-migration-suite
+description: >
+  Deterministic migration checks for the sample fixture project. Runs fully offline:
+  candidate outputs are saved responses from an earlier candidate run.
+defaults:
+  parameters:
+    temperature: 0
+    max_tokens: 256
+cases:
+  - case_id: ticket-001-schema
+    description: Classification output must keep its documented JSON shape.
+    input: "Classify: I was charged twice for the same invoice."
+    baseline:
+      path: baselines/ticket-001.json
+    validators:
+      - type: json_schema
+        schema_path: schemas/ticket.schema.json
+      - type: required_fields
+        fields: [category, priority, summary]
+    tags: [classification]
+
+  - case_id: ticket-002-exact
+    description: Smoke case using an inline saved candidate response.
+    input: "Reply with exactly: MIGRATION_OK"
+    candidate_output:
+      text: "MIGRATION_OK"
+    validators:
+      - type: exact
+        expected: "MIGRATION_OK"
+    tags: [smoke]
+
+  - case_id: ticket-003-missing-field
+    description: The candidate output dropped the required priority field.
+    input: "Classify: the dashboard will not load."
+    baseline:
+      path: baselines/ticket-002.json
+    validators:
+      - type: required_fields
+        fields: [category, priority]
+      - type: json_schema
+        schema_path: schemas/ticket.schema.json
+    tags: [classification]
+
+  - case_id: ticket-004-contains
+    description: Content check plus a comparison against the saved baseline.
+    input: "Summarise the escalation policy in one sentence."
+    baseline:
+      text: "Escalations go to the on-call engineer after 15 minutes."
+    validators:
+      - type: contains
+        value: "on-call"
+      - type: regex
+        pattern: "(?i)escalat\\w+"
+    tags: [summary]
+
+  - case_id: ticket-005-no-baseline
+    description: No candidate output was recorded, so this case cannot be compared.
+    input: "Return a JSON list of three supported languages."
+    validators:
+      - type: json_valid
+    tags: [json]
+
+  - case_id: ticket-006-malformed-json
+    description: The candidate returned prose instead of JSON.
+    input: "Return the ticket classification as JSON."
+    validators:
+      - type: json_schema
+        schema_path: schemas/ticket.schema.json
+    tags: [json]

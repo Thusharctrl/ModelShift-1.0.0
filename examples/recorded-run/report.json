@@ -1,0 +1,1146 @@
+{
+  "schema_version": 1,
+  "tool_version": "1.0.0",
+  "generated_at": "2026-11-28T20:00:45.314801Z",
+  "repository": {
+    "label": "sample-project",
+    "path": "C:\\Users\\jogip\\.config\\freebuff-desktop\\local-projects\\7e62b65c-4177-4391-adc3-1e15727c5aab\\fixtures\\sample-project"
+  },
+  "registry_id": "modelshift-curated-2026-10",
+  "config_hash": "b39cdf29fb08df1f",
+  "scan": {
+    "alerts": [
+      {
+        "announced_at": null,
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": null,
+        "excerpt": "Anthropic's model deprecations page lists Claude 2.1 as retired and directs users to current Claude models. The shutdown date is not recorded in this snapshot.",
+        "findings": [
+          {
+            "column": 14,
+            "confidence": "high",
+            "detection_type": "sdk_call",
+            "key": "model",
+            "line": 11,
+            "method": "ast",
+            "model_id": "claude-2.1",
+            "path": "app/anthropic_client.py",
+            "provider": "anthropic",
+            "review_state": "confirmed",
+            "snippet": "model=\"claude-2.1\",",
+            "value": "claude-2.1"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "claude-2.1 is retired (shutdown date not recorded); official replacement: claude-3-5-sonnet-20241022",
+        "model_id": "claude-2.1",
+        "provider": "anthropic",
+        "release_at": null,
+        "replacement_id": "claude-3-5-sonnet-20241022",
+        "review_candidates": [],
+        "severity": "critical",
+        "shutdown_at": null,
+        "source_id": "anthropic-deprecations",
+        "source_status": "ok",
+        "source_url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+        "status": "retired",
+        "verified_at": "2026-10-21T00:00:00Z"
+      },
+      {
+        "announced_at": null,
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": null,
+        "excerpt": "Anthropic's model deprecations page lists Claude 3 Sonnet as retired. The shutdown date is not recorded in this snapshot.",
+        "findings": [
+          {
+            "column": 15,
+            "confidence": "high",
+            "detection_type": "model_constant",
+            "key": "CLAUDE_MODEL",
+            "line": 5,
+            "method": "ast",
+            "model_id": "claude-3-sonnet-20240229",
+            "path": "app/anthropic_client.py",
+            "provider": "anthropic",
+            "review_state": "confirmed",
+            "snippet": "CLAUDE_MODEL = \"claude-3-sonnet-20240229\"",
+            "value": "claude-3-sonnet-20240229"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "claude-3-sonnet-20240229 is retired (shutdown date not recorded); official replacement: claude-3-5-sonnet-20241022",
+        "model_id": "claude-3-sonnet-20240229",
+        "provider": "anthropic",
+        "release_at": null,
+        "replacement_id": "claude-3-5-sonnet-20241022",
+        "review_candidates": [
+          "claude-3-5-sonnet-20241022"
+        ],
+        "severity": "critical",
+        "shutdown_at": null,
+        "source_id": "anthropic-deprecations",
+        "source_status": "ok",
+        "source_url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+        "status": "retired",
+        "verified_at": "2026-10-21T00:00:00Z"
+      },
+      {
+        "announced_at": null,
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": null,
+        "excerpt": "Google's Gemini API deprecations page lists gemini-1.0-pro among shut-down models and names newer Gemini models as replacements. The shutdown date is not recorded in this snapshot.",
+        "findings": [
+          {
+            "column": 30,
+            "confidence": "high",
+            "detection_type": "positional_model_arg",
+            "key": null,
+            "line": 7,
+            "method": "ast",
+            "model_id": "gemini-1.0-pro",
+            "path": "app/gemini_client.py",
+            "provider": "google",
+            "review_state": "confirmed",
+            "snippet": "model = genai.GenerativeModel(\"gemini-1.0-pro\")",
+            "value": "gemini-1.0-pro"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "gemini-1.0-pro is retired (shutdown date not recorded); official replacement: gemini-2.0-flash",
+        "model_id": "gemini-1.0-pro",
+        "provider": "google",
+        "release_at": null,
+        "replacement_id": "gemini-2.0-flash",
+        "review_candidates": [
+          "gemini-1.5-pro"
+        ],
+        "severity": "critical",
+        "shutdown_at": null,
+        "source_id": "gemini-deprecations",
+        "source_status": "ok",
+        "source_url": "https://ai.google.dev/gemini-api/docs/deprecations",
+        "status": "retired",
+        "verified_at": "2026-10-21T00:00:00Z"
+      },
+      {
+        "announced_at": null,
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": -1059,
+        "excerpt": "OpenAI's deprecations page records text-davinci-003 as shut down on 2024-01-04, with gpt-3.5-turbo-instruct given as the instruction-following replacement.",
+        "findings": [
+          {
+            "column": 14,
+            "confidence": "high",
+            "detection_type": "sdk_call",
+            "key": "model",
+            "line": 27,
+            "method": "ast",
+            "model_id": "text-davinci-003",
+            "path": "app/openai_client.py",
+            "provider": "openai",
+            "review_state": "confirmed",
+            "snippet": "model=\"text-davinci-003\",",
+            "value": "text-davinci-003"
+          },
+          {
+            "column": null,
+            "confidence": "high",
+            "detection_type": "config_key",
+            "key": "model",
+            "line": 4,
+            "method": "config_parser",
+            "model_id": "text-davinci-003",
+            "path": "config/app.json",
+            "provider": "openai",
+            "review_state": "confirmed",
+            "snippet": "\"model\": \"text-davinci-003\",",
+            "value": "text-davinci-003"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "text-davinci-003 is retired (shutdown 2024-01-04); official replacement: gpt-3.5-turbo-instruct",
+        "model_id": "text-davinci-003",
+        "provider": "openai",
+        "release_at": null,
+        "replacement_id": "gpt-3.5-turbo-instruct",
+        "review_candidates": [],
+        "severity": "critical",
+        "shutdown_at": "2024-01-04",
+        "source_id": "openai-deprecations",
+        "source_status": "ok",
+        "source_url": "https://developers.openai.com/api/docs/deprecations",
+        "status": "retired",
+        "verified_at": "2026-10-21T00:00:00Z"
+      },
+      {
+        "announced_at": null,
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": null,
+        "excerpt": "Anthropic's deprecations page lists Claude 3.5 Sonnet as a legacy model with newer Claude models recommended for new work. No shutdown date is stated in the captured snapshot.",
+        "findings": [
+          {
+            "column": null,
+            "confidence": "high",
+            "detection_type": "config_key",
+            "key": "model_name",
+            "line": 6,
+            "method": "config_parser",
+            "model_id": "claude-3-5-sonnet-20241022",
+            "path": "config/settings.yaml",
+            "provider": "anthropic",
+            "review_state": "confirmed",
+            "snippet": "model_name: claude-3-5-sonnet-20241022",
+            "value": "claude-3-5-sonnet-20241022"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "claude-3-5-sonnet-20241022 is deprecated; official replacement: claude-sonnet-4-20250514",
+        "model_id": "claude-3-5-sonnet-20241022",
+        "provider": "anthropic",
+        "release_at": null,
+        "replacement_id": "claude-sonnet-4-20250514",
+        "review_candidates": [
+          "claude-3-sonnet-20240229"
+        ],
+        "severity": "warning",
+        "shutdown_at": null,
+        "source_id": "anthropic-deprecations",
+        "source_status": "ok",
+        "source_url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+        "status": "deprecated",
+        "verified_at": "2026-10-21T00:00:00Z"
+      },
+      {
+        "announced_at": null,
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": null,
+        "excerpt": "Google's deprecations page marks Gemini 1.5 models as deprecated with a later shutdown announced in the page. No date is captured in this snapshot.",
+        "findings": [
+          {
+            "column": null,
+            "confidence": "high",
+            "detection_type": "config_key",
+            "key": "model_name",
+            "line": 2,
+            "method": "config_parser",
+            "model_id": "gemini-1.5-pro",
+            "path": "config/service.toml",
+            "provider": "google",
+            "review_state": "confirmed",
+            "snippet": "model_name = \"gemini-1.5-pro\"",
+            "value": "gemini-1.5-pro"
+          },
+          {
+            "column": null,
+            "confidence": "high",
+            "detection_type": "config_key",
+            "key": "engine",
+            "line": 6,
+            "method": "config_parser",
+            "model_id": "gemini-1.5-pro",
+            "path": "config/service.toml",
+            "provider": "google",
+            "review_state": "confirmed",
+            "snippet": "engine = \"gemini-1.5-pro\"",
+            "value": "gemini-1.5-pro"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "gemini-1.5-pro is deprecated; official replacement: gemini-2.5-pro",
+        "model_id": "gemini-1.5-pro",
+        "provider": "google",
+        "release_at": null,
+        "replacement_id": "gemini-2.5-pro",
+        "review_candidates": [
+          "gemini-1.0-pro",
+          "gemini-2.5-pro"
+        ],
+        "severity": "warning",
+        "shutdown_at": null,
+        "source_id": "gemini-deprecations",
+        "source_status": "ok",
+        "source_url": "https://ai.google.dev/gemini-api/docs/deprecations",
+        "status": "deprecated",
+        "verified_at": "2026-10-21T00:00:00Z"
+      },
+      {
+        "announced_at": null,
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": null,
+        "excerpt": "The captured deprecations page lists gpt-3.5-turbo among legacy chat models and recommends newer small models for cost-sensitive work. No shutdown date is stated in the captured snapshot.",
+        "findings": [
+          {
+            "column": null,
+            "confidence": "high",
+            "detection_type": "config_key",
+            "key": "model",
+            "line": 3,
+            "method": "config_parser",
+            "model_id": "gpt-3.5-turbo",
+            "path": "config/settings.yaml",
+            "provider": "openai",
+            "review_state": "confirmed",
+            "snippet": "model: gpt-3.5-turbo",
+            "value": "gpt-3.5-turbo"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "gpt-3.5-turbo is deprecated; official replacement: gpt-4o-mini",
+        "model_id": "gpt-3.5-turbo",
+        "provider": "openai",
+        "release_at": null,
+        "replacement_id": "gpt-4o-mini",
+        "review_candidates": [],
+        "severity": "warning",
+        "shutdown_at": null,
+        "source_id": "openai-deprecations",
+        "source_status": "ok",
+        "source_url": "https://developers.openai.com/api/docs/deprecations",
+        "status": "deprecated",
+        "verified_at": "2026-10-21T00:00:00Z"
+      },
+      {
+        "announced_at": null,
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": null,
+        "excerpt": "OpenAI's deprecations page groups the original gpt-4 model with legacy models and points new work at newer GPT-4 family models. No shutdown date is stated in the captured snapshot.",
+        "findings": [
+          {
+            "column": 14,
+            "confidence": "high",
+            "detection_type": "sdk_call",
+            "key": "model",
+            "line": 15,
+            "method": "ast",
+            "model_id": "gpt-4",
+            "path": "app/openai_client.py",
+            "provider": "openai",
+            "review_state": "confirmed",
+            "snippet": "model=\"gpt-4\",",
+            "value": "gpt-4"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "gpt-4 is deprecated; official replacement: gpt-4.1",
+        "model_id": "gpt-4",
+        "provider": "openai",
+        "release_at": null,
+        "replacement_id": "gpt-4.1",
+        "review_candidates": [
+          "gpt-4o"
+        ],
+        "severity": "warning",
+        "shutdown_at": null,
+        "source_id": "openai-deprecations",
+        "source_status": "ok",
+        "source_url": "https://developers.openai.com/api/docs/deprecations",
+        "status": "deprecated",
+        "verified_at": "2026-10-21T00:00:00Z"
+      },
+      {
+        "announced_at": null,
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": null,
+        "excerpt": "The captured Anthropic deprecations page lists no retirement for claude-sonnet-4-20250514.",
+        "findings": [
+          {
+            "column": null,
+            "confidence": "high",
+            "detection_type": "env_example",
+            "key": "ANTHROPIC_MODEL",
+            "line": 4,
+            "method": "env_parser",
+            "model_id": "claude-sonnet-4-20250514",
+            "path": ".env.example",
+            "provider": "anthropic",
+            "review_state": "confirmed",
+            "snippet": "ANTHROPIC_MODEL=claude-sonnet-4-20250514",
+            "value": "claude-sonnet-4-20250514"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "claude-sonnet-4-20250514 is active according to the recorded source",
+        "model_id": "claude-sonnet-4-20250514",
+        "provider": "anthropic",
+        "release_at": null,
+        "replacement_id": null,
+        "review_candidates": [],
+        "severity": "info",
+        "shutdown_at": null,
+        "source_id": "anthropic-deprecations",
+        "source_status": "ok",
+        "source_url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+        "status": "active",
+        "verified_at": "2026-10-21T00:00:00Z"
+      },
+      {
+        "announced_at": null,
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": null,
+        "excerpt": "The captured OpenAI deprecation page lists no shutdown for gpt-4o.",
+        "findings": [
+          {
+            "column": null,
+            "confidence": "high",
+            "detection_type": "env_example",
+            "key": "OPENAI_MODEL",
+            "line": 3,
+            "method": "env_parser",
+            "model_id": "gpt-4o",
+            "path": ".env.example",
+            "provider": "openai",
+            "review_state": "confirmed",
+            "snippet": "OPENAI_MODEL=gpt-4o",
+            "value": "gpt-4o"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "gpt-4o is active according to the recorded source",
+        "model_id": "gpt-4o",
+        "provider": "openai",
+        "release_at": null,
+        "replacement_id": null,
+        "review_candidates": [
+          "gpt-4"
+        ],
+        "severity": "info",
+        "shutdown_at": null,
+        "source_id": "openai-deprecations",
+        "source_status": "ok",
+        "source_url": "https://developers.openai.com/api/docs/deprecations",
+        "status": "active",
+        "verified_at": "2026-10-21T00:00:00Z"
+      },
+      {
+        "announced_at": null,
+        "conflict": false,
+        "conflict_note": null,
+        "days_until_shutdown": null,
+        "excerpt": "The captured OpenAI deprecation page lists no shutdown for gpt-4o-mini.",
+        "findings": [
+          {
+            "column": 17,
+            "confidence": "low",
+            "detection_type": "model_constant",
+            "key": "MODEL_FROM_ENV",
+            "line": 9,
+            "method": "ast",
+            "model_id": "gpt-4o-mini",
+            "path": "app/dynamic.py",
+            "provider": "openai",
+            "review_state": "review_candidate",
+            "snippet": "MODEL_FROM_ENV = os.environ.get(\"OPENAI_MODEL\", \"gpt-4o-mini\")",
+            "value": "gpt-4o-mini"
+          },
+          {
+            "column": 14,
+            "confidence": "low",
+            "detection_type": "model_constant",
+            "key": "model",
+            "line": 14,
+            "method": "ast",
+            "model_id": "gpt-4o-mini",
+            "path": "app/dynamic.py",
+            "provider": "openai",
+            "review_state": "review_candidate",
+            "snippet": "model=os.getenv(\"OPENAI_MODEL\", \"gpt-4o-mini\"),",
+            "value": "gpt-4o-mini"
+          },
+          {
+            "column": 20,
+            "confidence": "medium",
+            "detection_type": "string_literal",
+            "key": null,
+            "line": 7,
+            "method": "tokenize",
+            "model_id": "gpt-4o-mini",
+            "path": "app/runtime_config.py",
+            "provider": "openai",
+            "review_state": "confirmed",
+            "snippet": "settings[\"model\"] = \"gpt-4o-mini\"",
+            "value": "gpt-4o-mini"
+          }
+        ],
+        "match_kind": "exact",
+        "message": "gpt-4o-mini is active according to the recorded source",
+        "model_id": "gpt-4o-mini",
+        "provider": "openai",
+        "release_at": null,
+        "replacement_id": null,
+        "review_candidates": [],
+        "severity": "info",
+        "shutdown_at": null,
+        "source_id": "openai-deprecations",
+        "source_status": "ok",
+        "source_url": "https://developers.openai.com/api/docs/deprecations",
+        "status": "active",
+        "verified_at": "2026-10-21T00:00:00Z"
+      }
+    ],
+    "config_hash": "b39cdf29fb08df1f",
+    "findings": [
+      {
+        "column": null,
+        "confidence": "high",
+        "detection_type": "env_example",
+        "key": "OPENAI_MODEL",
+        "line": 3,
+        "method": "env_parser",
+        "model_id": "gpt-4o",
+        "path": ".env.example",
+        "provider": "openai",
+        "review_state": "confirmed",
+        "snippet": "OPENAI_MODEL=gpt-4o",
+        "value": "gpt-4o"
+      },
+      {
+        "column": null,
+        "confidence": "high",
+        "detection_type": "env_example",
+        "key": "ANTHROPIC_MODEL",
+        "line": 4,
+        "method": "env_parser",
+        "model_id": "claude-sonnet-4-20250514",
+        "path": ".env.example",
+        "provider": "anthropic",
+        "review_state": "confirmed",
+        "snippet": "ANTHROPIC_MODEL=claude-sonnet-4-20250514",
+        "value": "claude-sonnet-4-20250514"
+      },
+      {
+        "column": null,
+        "confidence": "medium",
+        "detection_type": "env_example",
+        "key": "AZURE_OPENAI_DEPLOYMENT",
+        "line": 5,
+        "method": "env_parser",
+        "model_id": null,
+        "path": ".env.example",
+        "provider": "azure_openai",
+        "review_state": "review_candidate",
+        "snippet": "AZURE_OPENAI_DEPLOYMENT=support-bot-prod",
+        "value": "support-bot-prod"
+      },
+      {
+        "column": 15,
+        "confidence": "high",
+        "detection_type": "model_constant",
+        "key": "CLAUDE_MODEL",
+        "line": 5,
+        "method": "ast",
+        "model_id": "claude-3-sonnet-20240229",
+        "path": "app/anthropic_client.py",
+        "provider": "anthropic",
+        "review_state": "confirmed",
+        "snippet": "CLAUDE_MODEL = \"claude-3-sonnet-20240229\"",
+        "value": "claude-3-sonnet-20240229"
+      },
+      {
+        "column": 14,
+        "confidence": "high",
+        "detection_type": "sdk_call",
+        "key": "model",
+        "line": 11,
+        "method": "ast",
+        "model_id": "claude-2.1",
+        "path": "app/anthropic_client.py",
+        "provider": "anthropic",
+        "review_state": "confirmed",
+        "snippet": "model=\"claude-2.1\",",
+        "value": "claude-2.1"
+      },
+      {
+        "column": 41,
+        "confidence": "low",
+        "detection_type": "sdk_call",
+        "key": "model",
+        "line": 20,
+        "method": "ast",
+        "model_id": null,
+        "path": "app/anthropic_client.py",
+        "provider": "anthropic",
+        "review_state": "unresolved",
+        "snippet": "reply = client.messages.create(model=CLAUDE_MODEL, messages=[{\"role\": \"user\", \"content\": text}])",
+        "value": "CLAUDE_MODEL"
+      },
+      {
+        "column": 17,
+        "confidence": "low",
+        "detection_type": "model_constant",
+        "key": "MODEL_FROM_ENV",
+        "line": 9,
+        "method": "ast",
+        "model_id": "gpt-4o-mini",
+        "path": "app/dynamic.py",
+        "provider": "openai",
+        "review_state": "review_candidate",
+        "snippet": "MODEL_FROM_ENV = os.environ.get(\"OPENAI_MODEL\", \"gpt-4o-mini\")",
+        "value": "gpt-4o-mini"
+      },
+      {
+        "column": 17,
+        "confidence": "low",
+        "detection_type": "model_constant",
+        "key": "MODEL_FROM_ENV",
+        "line": 9,
+        "method": "ast",
+        "model_id": null,
+        "path": "app/dynamic.py",
+        "provider": "unknown",
+        "review_state": "unresolved",
+        "snippet": "MODEL_FROM_ENV = os.environ.get(\"OPENAI_MODEL\", \"gpt-4o-mini\")",
+        "value": "os.environ.get('OPENAI_MODEL', 'gpt-4o-mini')"
+      },
+      {
+        "column": 14,
+        "confidence": "low",
+        "detection_type": "model_constant",
+        "key": "model",
+        "line": 14,
+        "method": "ast",
+        "model_id": "gpt-4o-mini",
+        "path": "app/dynamic.py",
+        "provider": "openai",
+        "review_state": "review_candidate",
+        "snippet": "model=os.getenv(\"OPENAI_MODEL\", \"gpt-4o-mini\"),",
+        "value": "gpt-4o-mini"
+      },
+      {
+        "column": 14,
+        "confidence": "low",
+        "detection_type": "sdk_call",
+        "key": "model",
+        "line": 14,
+        "method": "ast",
+        "model_id": null,
+        "path": "app/dynamic.py",
+        "provider": "openai",
+        "review_state": "unresolved",
+        "snippet": "model=os.getenv(\"OPENAI_MODEL\", \"gpt-4o-mini\"),",
+        "value": "os.getenv('OPENAI_MODEL', 'gpt-4o-mini')"
+      },
+      {
+        "column": 30,
+        "confidence": "high",
+        "detection_type": "positional_model_arg",
+        "key": null,
+        "line": 7,
+        "method": "ast",
+        "model_id": "gemini-1.0-pro",
+        "path": "app/gemini_client.py",
+        "provider": "google",
+        "review_state": "confirmed",
+        "snippet": "model = genai.GenerativeModel(\"gemini-1.0-pro\")",
+        "value": "gemini-1.0-pro"
+      },
+      {
+        "column": 14,
+        "confidence": "high",
+        "detection_type": "sdk_call",
+        "key": "model",
+        "line": 15,
+        "method": "ast",
+        "model_id": "gpt-4",
+        "path": "app/openai_client.py",
+        "provider": "openai",
+        "review_state": "confirmed",
+        "snippet": "model=\"gpt-4\",",
+        "value": "gpt-4"
+      },
+      {
+        "column": 14,
+        "confidence": "high",
+        "detection_type": "sdk_call",
+        "key": "model",
+        "line": 27,
+        "method": "ast",
+        "model_id": "text-davinci-003",
+        "path": "app/openai_client.py",
+        "provider": "openai",
+        "review_state": "confirmed",
+        "snippet": "model=\"text-davinci-003\",",
+        "value": "text-davinci-003"
+      },
+      {
+        "column": 20,
+        "confidence": "medium",
+        "detection_type": "string_literal",
+        "key": null,
+        "line": 7,
+        "method": "tokenize",
+        "model_id": "gpt-4o-mini",
+        "path": "app/runtime_config.py",
+        "provider": "openai",
+        "review_state": "confirmed",
+        "snippet": "settings[\"model\"] = \"gpt-4o-mini\"",
+        "value": "gpt-4o-mini"
+      },
+      {
+        "column": 14,
+        "confidence": "low",
+        "detection_type": "sdk_call",
+        "key": "model",
+        "line": 12,
+        "method": "ast",
+        "model_id": null,
+        "path": "app/runtime_config.py",
+        "provider": "openai",
+        "review_state": "unresolved",
+        "snippet": "model=settings[\"model\"],",
+        "value": "settings['model']"
+      },
+      {
+        "column": null,
+        "confidence": "high",
+        "detection_type": "config_key",
+        "key": "model",
+        "line": 4,
+        "method": "config_parser",
+        "model_id": "text-davinci-003",
+        "path": "config/app.json",
+        "provider": "openai",
+        "review_state": "confirmed",
+        "snippet": "\"model\": \"text-davinci-003\",",
+        "value": "text-davinci-003"
+      },
+      {
+        "column": null,
+        "confidence": "high",
+        "detection_type": "config_key",
+        "key": "model_name",
+        "line": 2,
+        "method": "config_parser",
+        "model_id": "gemini-1.5-pro",
+        "path": "config/service.toml",
+        "provider": "google",
+        "review_state": "confirmed",
+        "snippet": "model_name = \"gemini-1.5-pro\"",
+        "value": "gemini-1.5-pro"
+      },
+      {
+        "column": null,
+        "confidence": "high",
+        "detection_type": "config_key",
+        "key": "engine",
+        "line": 6,
+        "method": "config_parser",
+        "model_id": "gemini-1.5-pro",
+        "path": "config/service.toml",
+        "provider": "google",
+        "review_state": "confirmed",
+        "snippet": "engine = \"gemini-1.5-pro\"",
+        "value": "gemini-1.5-pro"
+      },
+      {
+        "column": null,
+        "confidence": "high",
+        "detection_type": "config_key",
+        "key": "model",
+        "line": 3,
+        "method": "config_parser",
+        "model_id": "gpt-3.5-turbo",
+        "path": "config/settings.yaml",
+        "provider": "openai",
+        "review_state": "confirmed",
+        "snippet": "model: gpt-3.5-turbo",
+        "value": "gpt-3.5-turbo"
+      },
+      {
+        "column": null,
+        "confidence": "high",
+        "detection_type": "config_key",
+        "key": "model_name",
+        "line": 6,
+        "method": "config_parser",
+        "model_id": "claude-3-5-sonnet-20241022",
+        "path": "config/settings.yaml",
+        "provider": "anthropic",
+        "review_state": "confirmed",
+        "snippet": "model_name: claude-3-5-sonnet-20241022",
+        "value": "claude-3-5-sonnet-20241022"
+      }
+    ],
+    "finished_at": "2026-11-28T20:00:44.178963Z",
+    "notices": [],
+    "repo_path": "C:\\Users\\jogip\\.config\\freebuff-desktop\\local-projects\\7e62b65c-4177-4391-adc3-1e15727c5aab\\fixtures\\sample-project",
+    "scan_id": "536e109bbfa9",
+    "skipped": [],
+    "skipped_examples": [
+      ".env (secret-bearing file)",
+      "notes.md (unsupported file type)"
+    ],
+    "skipped_reasons": {
+      "secret-bearing file": 1,
+      "unsupported file type": 1
+    },
+    "started_at": "2026-11-28T20:00:44.178963Z",
+    "stats": {
+      "by_provider": {
+        "anthropic": 5,
+        "azure_openai": 1,
+        "google": 3,
+        "openai": 10,
+        "unknown": 1
+      },
+      "by_status": {
+        "active": 3,
+        "deprecated": 4,
+        "retired": 4
+      },
+      "confirmed": 13,
+      "duration_ms": 7.1,
+      "files_scanned": 10,
+      "files_skipped": 2,
+      "findings": 20,
+      "review_candidates": 3,
+      "unresolved": 4
+    },
+    "tool_version": "1.0.0",
+    "unsupported_files": [
+      "notes.md"
+    ]
+  },
+  "scan_summary": {
+    "scan_id": "536e109bbfa9",
+    "scanned_at": "2026-11-28T20:00:44.178963Z",
+    "files_scanned": 10,
+    "files_skipped": 2,
+    "findings": 20,
+    "confirmed": 13,
+    "review_candidates": 3,
+    "unresolved": 4,
+    "duration_ms": 7.1,
+    "alerts": {
+      "critical": 4,
+      "warning": 4,
+      "info": 3
+    }
+  },
+  "migration": {
+    "run": {
+      "candidate_id": "claude-sonnet-4-20250514",
+      "cases": [
+        {
+          "baseline_available": true,
+          "baseline_output": "{\n  \"category\": \"billing\",\n  \"priority\": \"high\",\n  \"summary\": \"Customer was double charged for the October invoice.\"\n}\n",
+          "candidate_output": "{\"category\": \"billing\", \"priority\": \"high\", \"summary\": \"Customer was double charged for the October invoice.\"}",
+          "case_id": "ticket-001-schema",
+          "diff": {
+            "changed_lines": 0,
+            "diff": null,
+            "kind": "json",
+            "summary": "candidate output is structurally identical to the baseline"
+          },
+          "error_code": null,
+          "failure_class": null,
+          "latency_ms": null,
+          "message": "all configured checks passed",
+          "status": "passed",
+          "validators": [
+            {
+              "actual": null,
+              "expected": "schemas/ticket.schema.json",
+              "message": "output satisfies the schema",
+              "status": "passed",
+              "type": "json_schema",
+              "validator": "json_schema"
+            },
+            {
+              "actual": null,
+              "expected": "category, priority, summary",
+              "message": "all required fields are present",
+              "status": "passed",
+              "type": "required_fields",
+              "validator": "required_fields"
+            },
+            {
+              "actual": null,
+              "expected": null,
+              "message": "candidate output matches the saved baseline",
+              "status": "passed",
+              "type": "baseline_match",
+              "validator": "baseline_match"
+            }
+          ]
+        },
+        {
+          "baseline_available": false,
+          "baseline_output": null,
+          "candidate_output": "MIGRATION_OK",
+          "case_id": "ticket-002-exact",
+          "diff": null,
+          "error_code": null,
+          "failure_class": null,
+          "latency_ms": null,
+          "message": "all configured checks passed",
+          "status": "passed",
+          "validators": [
+            {
+              "actual": "MIGRATION_OK",
+              "expected": "MIGRATION_OK",
+              "message": "output matches the expected value",
+              "status": "passed",
+              "type": "exact",
+              "validator": "exact"
+            }
+          ]
+        },
+        {
+          "baseline_available": true,
+          "baseline_output": "{\n  \"category\": \"technical\",\n  \"priority\": \"normal\",\n  \"summary\": \"The dashboard fails to render for the affected tenant.\"\n}\n",
+          "candidate_output": "{\"category\": \"technical\", \"summary\": \"The dashboard fails to render for the affected tenant.\"}",
+          "case_id": "ticket-003-missing-field",
+          "diff": {
+            "changed_lines": 7,
+            "diff": "--- baseline\n+++ candidate\n@@ -1,6 +1 @@\n-{\n-  \"category\": \"technical\",\n-  \"priority\": \"normal\",\n-  \"summary\": \"The dashboard fails to render for the affected tenant.\"\n-}\n-\n+{\"category\": \"technical\", \"summary\": \"The dashboard fails to render for the affected tenant.\"}",
+            "kind": "json",
+            "summary": "1 structural change(s): priority: removed"
+          },
+          "error_code": null,
+          "failure_class": "missing_required_field",
+          "latency_ms": null,
+          "message": "3 validator(s) failed: required_fields, json_schema, baseline_match",
+          "status": "failed",
+          "validators": [
+            {
+              "actual": null,
+              "expected": "category, priority",
+              "message": "missing: priority",
+              "status": "failed",
+              "type": "required_fields",
+              "validator": "required_fields"
+            },
+            {
+              "actual": null,
+              "expected": "schemas/ticket.schema.json",
+              "message": "(root): 'priority' is a required property",
+              "status": "failed",
+              "type": "json_schema",
+              "validator": "json_schema"
+            },
+            {
+              "actual": "{\"category\": \"technical\", \"summary\": \"The dashboard fails to render for the affected tenant.\"}",
+              "expected": null,
+              "message": "candidate output differs from the saved baseline",
+              "status": "failed",
+              "type": "baseline_match",
+              "validator": "baseline_match"
+            }
+          ]
+        },
+        {
+          "baseline_available": true,
+          "baseline_output": "Escalations go to the on-call engineer after 15 minutes.",
+          "candidate_output": "Escalations reach the on-call engineer after 15 minutes.",
+          "case_id": "ticket-004-contains",
+          "diff": {
+            "changed_lines": 2,
+            "diff": "--- baseline\n+++ candidate\n@@ -1 +1 @@\n-Escalations go to the on-call engineer after 15 minutes.\n+Escalations reach the on-call engineer after 15 minutes.",
+            "kind": "text",
+            "summary": "text differs in 2 line(s)"
+          },
+          "error_code": null,
+          "failure_class": "baseline_mismatch",
+          "latency_ms": null,
+          "message": "1 validator(s) failed: baseline_match",
+          "status": "failed",
+          "validators": [
+            {
+              "actual": null,
+              "expected": "on-call",
+              "message": "output contains 'on-call'",
+              "status": "passed",
+              "type": "contains",
+              "validator": "contains"
+            },
+            {
+              "actual": null,
+              "expected": "(?i)escalat\\w+",
+              "message": "pattern matched: 'Escalations'",
+              "status": "passed",
+              "type": "regex",
+              "validator": "regex"
+            },
+            {
+              "actual": "Escalations reach the on-call engineer after 15 minutes.",
+              "expected": null,
+              "message": "candidate output differs from the saved baseline",
+              "status": "failed",
+              "type": "baseline_match",
+              "validator": "baseline_match"
+            }
+          ]
+        },
+        {
+          "baseline_available": false,
+          "baseline_output": null,
+          "candidate_output": null,
+          "case_id": "ticket-005-no-baseline",
+          "diff": null,
+          "error_code": null,
+          "failure_class": "not_comparable",
+          "latency_ms": null,
+          "message": "no candidate output was recorded for this case; nothing could be evaluated",
+          "status": "not_comparable",
+          "validators": []
+        },
+        {
+          "baseline_available": false,
+          "baseline_output": null,
+          "candidate_output": "Sure! Here is the JSON: {category: billing}",
+          "case_id": "ticket-006-malformed-json",
+          "diff": null,
+          "error_code": null,
+          "failure_class": "malformed_json",
+          "latency_ms": null,
+          "message": "1 validator(s) failed: json_schema",
+          "status": "failed",
+          "validators": [
+            {
+              "actual": null,
+              "expected": "schemas/ticket.schema.json",
+              "message": "cannot apply JSON Schema: output is not valid JSON (Expecting value at line 1, column 1)",
+              "status": "failed",
+              "type": "json_schema",
+              "validator": "json_schema"
+            }
+          ]
+        }
+      ],
+      "cost_estimate_usd": null,
+      "finished_at": "2026-11-28T20:00:44.763659Z",
+      "incumbent_id": "claude-2.1",
+      "mode": "offline",
+      "notes": [
+        "Offline replay: no model provider was called. Candidate outputs came from saved responses.",
+        "1 case(s) were not comparable; their absence of failure is not a pass."
+      ],
+      "parameters": {
+        "max_tokens": 256,
+        "temperature": 0
+      },
+      "request_count": 0,
+      "run_id": "42a037ad025d",
+      "started_at": "2026-11-28T20:00:44.763111Z",
+      "status": "failed",
+      "suite_hash": "f29c4cd2e64a9b67",
+      "suite_id": "sample-migration-suite",
+      "summary": {
+        "errors": 0,
+        "failed": 3,
+        "not_comparable": 1,
+        "passed": 2,
+        "regression_rate": 0.5,
+        "total": 6
+      }
+    },
+    "suite": {
+      "case_count": 6,
+      "description": "Deterministic migration checks for the sample fixture project. Runs fully offline: candidate outputs are saved responses from an earlier candidate run.\n",
+      "path": "C:\\Users\\jogip\\.config\\freebuff-desktop\\local-projects\\7e62b65c-4177-4391-adc3-1e15727c5aab\\fixtures\\suites\\valid-suite.yaml",
+      "suite_hash": "f29c4cd2e64a9b67",
+      "suite_id": "sample-migration-suite"
+    }
+  },
+  "cases_summary": {
+    "total": 6,
+    "passed": 2,
+    "failed": 3,
+    "errors": 0,
+    "not_comparable": 1,
+    "regression_rate": 0.5,
+    "candidate": "claude-sonnet-4-20250514",
+    "mode": "offline"
+  },
+  "unresolved": [
+    {
+      "column": null,
+      "confidence": "medium",
+      "detection_type": "env_example",
+      "key": "AZURE_OPENAI_DEPLOYMENT",
+      "line": 5,
+      "method": "env_parser",
+      "model_id": null,
+      "path": ".env.example",
+      "provider": "azure_openai",
+      "review_state": "review_candidate",
+      "snippet": "AZURE_OPENAI_DEPLOYMENT=support-bot-prod",
+      "value": "support-bot-prod"
+    },
+    {
+      "column": 41,
+      "confidence": "low",
+      "detection_type": "sdk_call",
+      "key": "model",
+      "line": 20,
+      "method": "ast",
+      "model_id": null,
+      "path": "app/anthropic_client.py",
+      "provider": "anthropic",
+      "review_state": "unresolved",
+      "snippet": "reply = client.messages.create(model=CLAUDE_MODEL, messages=[{\"role\": \"user\", \"content\": text}])",
+      "value": "CLAUDE_MODEL"
+    },
+    {
+      "column": 17,
+      "confidence": "low",
+      "detection_type": "model_constant",
+      "key": "MODEL_FROM_ENV",
+      "line": 9,
+      "method": "ast",
+      "model_id": null,
+      "path": "app/dynamic.py",
+      "provider": "unknown",
+      "review_state": "unresolved",
+      "snippet": "MODEL_FROM_ENV = os.environ.get(\"OPENAI_MODEL\", \"gpt-4o-mini\")",
+      "value": "os.environ.get('OPENAI_MODEL', 'gpt-4o-mini')"
+    },
+    {
+      "column": 14,
+      "confidence": "low",
+      "detection_type": "sdk_call",
+      "key": "model",
+      "line": 14,
+      "method": "ast",
+      "model_id": null,
+      "path": "app/dynamic.py",
+      "provider": "openai",
+      "review_state": "unresolved",
+      "snippet": "model=os.getenv(\"OPENAI_MODEL\", \"gpt-4o-mini\"),",
+      "value": "os.getenv('OPENAI_MODEL', 'gpt-4o-mini')"
+    },
+    {
+      "column": 14,
+      "confidence": "low",
+      "detection_type": "sdk_call",
+      "key": "model",
+      "line": 12,
+      "method": "ast",
+      "model_id": null,
+      "path": "app/runtime_config.py",
+      "provider": "openai",
+      "review_state": "unresolved",
+      "snippet": "model=settings[\"model\"],",
+      "value": "settings['model']"
+    }
+  ],
+  "notices": [],
+  "limitations": [
+    "Detection is limited to the supported patterns in docs/SUPPORTED_PATTERNS.md. Model IDs built at runtime, loaded from a database, or written in other languages are not covered.",
+    "Lifecycle facts come only from the registry entries shipped with or added to the tool. A model that has no record is reported as unknown, which is not evidence that the model is still active.",
+    "A passing migration case means the configured deterministic checks passed for that case. It does not establish semantic equivalence, latency parity, cost parity or production safety.",
+    "Cases without a saved baseline or a validator are marked not comparable rather than passed.",
+    "Provider-side model aliases, sampling and backend routing can change outputs between runs, so exact replay is not guaranteed even with identical parameters."
+  ],
+  "disclaimer": "ModelShift reports only what its configured patterns, registry entries and checks observed. A clean scan does not prove that no AI model dependency exists, and a passing migration suite does not prove behavioural equivalence, production safety, or complete coverage of the deployed application."
+}

@@ -1,0 +1,234 @@
+{
+  "run_id": "42a037ad025d",
+  "created_at": "2026-11-28T20:00:44.763659Z",
+  "tool_version": "1.0.0",
+  "repository": {
+    "path": "C:\\Users\\jogip\\.config\\freebuff-desktop\\local-projects\\7e62b65c-4177-4391-adc3-1e15727c5aab\\fixtures\\suites",
+    "label": "suites"
+  },
+  "run": {
+    "run_id": "42a037ad025d",
+    "suite_id": "sample-migration-suite",
+    "suite_hash": "f29c4cd2e64a9b67",
+    "mode": "offline",
+    "incumbent_id": "claude-2.1",
+    "candidate_id": "claude-sonnet-4-20250514",
+    "parameters": {
+      "temperature": 0,
+      "max_tokens": 256
+    },
+    "started_at": "2026-11-28T20:00:44.763111Z",
+    "finished_at": "2026-11-28T20:00:44.763659Z",
+    "request_count": 0,
+    "cost_estimate_usd": null,
+    "status": "failed",
+    "cases": [
+      {
+        "case_id": "ticket-001-schema",
+        "status": "passed",
+        "validators": [
+          {
+            "validator": "json_schema",
+            "type": "json_schema",
+            "status": "passed",
+            "message": "output satisfies the schema",
+            "expected": "schemas/ticket.schema.json",
+            "actual": null
+          },
+          {
+            "validator": "required_fields",
+            "type": "required_fields",
+            "status": "passed",
+            "message": "all required fields are present",
+            "expected": "category, priority, summary",
+            "actual": null
+          },
+          {
+            "validator": "baseline_match",
+            "type": "baseline_match",
+            "status": "passed",
+            "message": "candidate output matches the saved baseline",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "failure_class": null,
+        "baseline_available": true,
+        "candidate_output": "{\"category\": \"billing\", \"priority\": \"high\", \"summary\": \"Customer was double charged for the October invoice.\"}",
+        "baseline_output": "{\n  \"category\": \"billing\",\n  \"priority\": \"high\",\n  \"summary\": \"Customer was double charged for the October invoice.\"\n}\n",
+        "diff": {
+          "kind": "json",
+          "changed_lines": 0,
+          "summary": "candidate output is structurally identical to the baseline",
+          "diff": null
+        },
+        "latency_ms": null,
+        "error_code": null,
+        "message": "all configured checks passed"
+      },
+      {
+        "case_id": "ticket-002-exact",
+        "status": "passed",
+        "validators": [
+          {
+            "validator": "exact",
+            "type": "exact",
+            "status": "passed",
+            "message": "output matches the expected value",
+            "expected": "MIGRATION_OK",
+            "actual": "MIGRATION_OK"
+          }
+        ],
+        "failure_class": null,
+        "baseline_available": false,
+        "candidate_output": "MIGRATION_OK",
+        "baseline_output": null,
+        "diff": null,
+        "latency_ms": null,
+        "error_code": null,
+        "message": "all configured checks passed"
+      },
+      {
+        "case_id": "ticket-003-missing-field",
+        "status": "failed",
+        "validators": [
+          {
+            "validator": "required_fields",
+            "type": "required_fields",
+            "status": "failed",
+            "message": "missing: priority",
+            "expected": "category, priority",
+            "actual": null
+          },
+          {
+            "validator": "json_schema",
+            "type": "json_schema",
+            "status": "failed",
+            "message": "(root): 'priority' is a required property",
+            "expected": "schemas/ticket.schema.json",
+            "actual": null
+          },
+          {
+            "validator": "baseline_match",
+            "type": "baseline_match",
+            "status": "failed",
+            "message": "candidate output differs from the saved baseline",
+            "expected": null,
+            "actual": "{\"category\": \"technical\", \"summary\": \"The dashboard fails to render for the affected tenant.\"}"
+          }
+        ],
+        "failure_class": "missing_required_field",
+        "baseline_available": true,
+        "candidate_output": "{\"category\": \"technical\", \"summary\": \"The dashboard fails to render for the affected tenant.\"}",
+        "baseline_output": "{\n  \"category\": \"technical\",\n  \"priority\": \"normal\",\n  \"summary\": \"The dashboard fails to render for the affected tenant.\"\n}\n",
+        "diff": {
+          "kind": "json",
+          "changed_lines": 7,
+          "summary": "1 structural change(s): priority: removed",
+          "diff": "--- baseline\n+++ candidate\n@@ -1,6 +1 @@\n-{\n-  \"category\": \"technical\",\n-  \"priority\": \"normal\",\n-  \"summary\": \"The dashboard fails to render for the affected tenant.\"\n-}\n-\n+{\"category\": \"technical\", \"summary\": \"The dashboard fails to render for the affected tenant.\"}"
+        },
+        "latency_ms": null,
+        "error_code": null,
+        "message": "3 validator(s) failed: required_fields, json_schema, baseline_match"
+      },
+      {
+        "case_id": "ticket-004-contains",
+        "status": "failed",
+        "validators": [
+          {
+            "validator": "contains",
+            "type": "contains",
+            "status": "passed",
+            "message": "output contains 'on-call'",
+            "expected": "on-call",
+            "actual": null
+          },
+          {
+            "validator": "regex",
+            "type": "regex",
+            "status": "passed",
+            "message": "pattern matched: 'Escalations'",
+            "expected": "(?i)escalat\\w+",
+            "actual": null
+          },
+          {
+            "validator": "baseline_match",
+            "type": "baseline_match",
+            "status": "failed",
+            "message": "candidate output differs from the saved baseline",
+            "expected": null,
+            "actual": "Escalations reach the on-call engineer after 15 minutes."
+          }
+        ],
+        "failure_class": "baseline_mismatch",
+        "baseline_available": true,
+        "candidate_output": "Escalations reach the on-call engineer after 15 minutes.",
+        "baseline_output": "Escalations go to the on-call engineer after 15 minutes.",
+        "diff": {
+          "kind": "text",
+          "changed_lines": 2,
+          "summary": "text differs in 2 line(s)",
+          "diff": "--- baseline\n+++ candidate\n@@ -1 +1 @@\n-Escalations go to the on-call engineer after 15 minutes.\n+Escalations reach the on-call engineer after 15 minutes."
+        },
+        "latency_ms": null,
+        "error_code": null,
+        "message": "1 validator(s) failed: baseline_match"
+      },
+      {
+        "case_id": "ticket-005-no-baseline",
+        "status": "not_comparable",
+        "validators": [],
+        "failure_class": "not_comparable",
+        "baseline_available": false,
+        "candidate_output": null,
+        "baseline_output": null,
+        "diff": null,
+        "latency_ms": null,
+        "error_code": null,
+        "message": "no candidate output was recorded for this case; nothing could be evaluated"
+      },
+      {
+        "case_id": "ticket-006-malformed-json",
+        "status": "failed",
+        "validators": [
+          {
+            "validator": "json_schema",
+            "type": "json_schema",
+            "status": "failed",
+            "message": "cannot apply JSON Schema: output is not valid JSON (Expecting value at line 1, column 1)",
+            "expected": "schemas/ticket.schema.json",
+            "actual": null
+          }
+        ],
+        "failure_class": "malformed_json",
+        "baseline_available": false,
+        "candidate_output": "Sure! Here is the JSON: {category: billing}",
+        "baseline_output": null,
+        "diff": null,
+        "latency_ms": null,
+        "error_code": null,
+        "message": "1 validator(s) failed: json_schema"
+      }
+    ],
+    "summary": {
+      "total": 6,
+      "passed": 2,
+      "failed": 3,
+      "errors": 0,
+      "not_comparable": 1,
+      "regression_rate": 0.5
+    },
+    "notes": [
+      "Offline replay: no model provider was called. Candidate outputs came from saved responses.",
+      "1 case(s) were not comparable; their absence of failure is not a pass."
+    ]
+  },
+  "suite": {
+    "suite_id": "sample-migration-suite",
+    "suite_hash": "f29c4cd2e64a9b67",
+    "path": "C:\\Users\\jogip\\.config\\freebuff-desktop\\local-projects\\7e62b65c-4177-4391-adc3-1e15727c5aab\\fixtures\\suites\\valid-suite.yaml",
+    "case_count": 6,
+    "description": "Deterministic migration checks for the sample fixture project. Runs fully offline: candidate outputs are saved responses from an earlier candidate run.\n"
+  },
+  "config_hash": "b39cdf29fb08df1f"
+}

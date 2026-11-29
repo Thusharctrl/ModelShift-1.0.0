@@ -1,0 +1,5 @@
+suite_version: 1
+suite_id: invalid-suite
+cases:
+  - description: This case has no case_id and no validator.
+    input: "hello"

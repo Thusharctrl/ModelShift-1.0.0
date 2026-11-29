@@ -1,0 +1,72 @@
+# ModelShift configuration.
+# Copy to the repository you want to analyse as `modelshift.yaml`, or pass it with
+# `--config`. Every field below shows its default; delete what you do not need.
+# Unknown keys are an error.
+
+version: 1
+
+# Local state: SQLite database and the refreshed lifecycle registry.
+# Relative to the working directory.
+state_dir: .modelshift
+
+scan:
+  # Globs a file must match to be scanned (`fnmatch` over the repository-relative path).
+  include:
+    - "*"
+  # Directories are pruned by name as well as by these globs.
+  exclude:
+    - ".git/**"
+    - ".hg/**"
+    - ".svn/**"
+    - ".venv/**"
+    - "venv/**"
+    - "env/**"
+    - "ENV/**"
+    - "__pycache__/**"
+    - "node_modules/**"
+    - "vendor/**"
+    - "dist/**"
+    - "build/**"
+    - ".mypy_cache/**"
+    - ".pytest_cache/**"
+    - ".ruff_cache/**"
+    - ".tox/**"
+    - ".eggs/**"
+    - ".idea/**"
+    - ".vscode/**"
+    - ".modelshift/**"
+    - "site-packages/**"
+    - "htmlcov/**"
+  # .env.example / .env.sample / .env.template are opt-in; real .env files never are.
+  allow_env_example: true
+  follow_symlinks: false
+  max_file_bytes: 2000000
+
+lifecycle:
+  # null: use <state-dir>/registry.json if a refresh produced one, else the bundled registry.
+  registry: null
+  # Evidence older than this is reported as stale.
+  freshness_days: 90
+  # Similarity threshold for review-only "similar ID" suggestions (never alerts).
+  near_match_ratio: 0.9
+  # Statuses that always count as critical for `--ci`.
+  critical_statuses:
+    - retired
+  # A scheduled retirement within this many days is critical.
+  critical_window_days: 30
+  # Also fail `--ci` when an alert has no verified official source.
+  fail_on_unverified: false
+
+report:
+  # Redact likely credentials from snippets, outputs, errors and excerpts.
+  redact: true
+  include_snippets: true
+  include_outputs: true
+  max_output_chars: 4000
+
+ci:
+  fail_on_critical: true
+  fail_on_stale: false
+  fail_on_regression: true
+  # Allowed number of failing cases before `--ci` exits with code 4.
+  max_failed_cases: 0

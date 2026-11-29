@@ -1,0 +1,6 @@
+# Fixture application configuration.
+provider: openai
+model: gpt-3.5-turbo
+temperature: 0.2
+fallback:
+  model_name: claude-3-5-sonnet-20241022

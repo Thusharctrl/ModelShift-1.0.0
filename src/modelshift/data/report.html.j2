@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModelShift report - {{ repository.label }}</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --line: #dfe3ea;
+    --surface: #ffffff;
+    --surface-alt: #f6f8fb;
+    --critical: #a3231b;
+    --critical-bg: #fdeceb;
+    --warning: #8a5a00;
+    --warning-bg: #fff5e0;
+    --ok: #1d6b3a;
+    --ok-bg: #e9f6ee;
+    --info: #2a4d8f;
+    --info-bg: #eef3fd;
+    --link: #1d4480;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #eef1f6;
+    color: var(--ink);
+    font: 15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .page { width: 100%; max-width: 1180px; margin: 0 auto; padding: 32px 28px 64px; }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px;
+    min-width: 0;
+  }
+  .brand {
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  h1 { font-size: clamp(22px, 3vw, 26px); margin: 8px 0 6px; letter-spacing: -.01em; }
+  h2 { font-size: 18px; margin: 0 0 12px; letter-spacing: -.01em; }
+  h3 { font-size: 15px; margin: 0 0 6px; }
+  .repo { color: var(--muted); margin: 0; overflow-wrap: anywhere; }
+  .meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 0; }
+  .meta-grid div { border-top: 1px solid var(--line); padding-top: 10px; }
+  dt { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  dd { margin: 3px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+  section.block {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 18px;
+    min-width: 0;
+  }
+  .disclaimer {
+    margin-top: 18px;
+    background: var(--info-bg);
+    border: 1px solid #c9d8f4;
+    border-radius: 14px;
+    padding: 16px 20px;
+    color: #1f355f;
+    font-size: 14px;
+  }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .card {
+    display: flex;
+    min-width: 0;
+    min-height: 104px;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .card .value { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+  .card .label {
+    min-height: 2.7em;
+    font-size: 11px;
+    line-height: 1.35;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+  }
+  .card.critical .value { color: var(--critical); }
+  .card.warning .value { color: var(--warning); }
+  .card.ok .value { color: var(--ok); }
+  .table-wrap {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-wrap:focus-visible { outline: 3px solid #6b8fc9; outline-offset: 3px; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13px; }
+  .lifecycle-table { min-width: 980px; table-layout: fixed; }
+  .lifecycle-table th:nth-child(1) { width: 76px; }
+  .lifecycle-table th:nth-child(2) { width: 145px; }
+  .lifecycle-table th:nth-child(3) { width: 84px; }
+  .lifecycle-table th:nth-child(4) { width: 132px; }
+  .lifecycle-table th:nth-child(5) { width: 112px; }
+  .lifecycle-table th:nth-child(6) { width: 155px; }
+  th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); background: var(--surface-alt); }
+  tr:last-child td { border-bottom: none; }
+  td.mono, .mono {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+  }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: #15325e; text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid #6b8fc9; outline-offset: 3px; border-radius: 2px; }
+  .badge {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .badge-critical { color: var(--critical); background: var(--critical-bg); border-color: #f2c4c0; }
+  .badge-warning { color: var(--warning); background: var(--warning-bg); border-color: #f0d9a6; }
+  .badge-info { color: var(--info); background: var(--info-bg); border-color: #ccdaf5; }
+  .badge-ok { color: var(--ok); background: var(--ok-bg); border-color: #bfe2cc; }
+  .badge-neutral { color: var(--muted); background: var(--surface-alt); border-color: var(--line); }
+  .alert-detail { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .alert-detail a { color: var(--link); overflow-wrap: anywhere; }
+  .excerpt {
+    margin: 8px 0 0;
+    background: var(--surface-alt);
+    border-left: 3px solid var(--line);
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #333a46;
+    overflow-wrap: anywhere;
+  }
+  .empty { color: var(--muted); font-size: 14px; margin: 0; }
+  .case { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+  .case:last-child { margin-bottom: 0; }
+  .case-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .case-head .title { font-weight: 700; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; }
+  .case-meta { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  pre {
+    background: #1d2229;
+    color: #e6e9ef;
+    border-radius: 8px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin: 10px 0 0;
+  }
+  .kv { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 14px; font-size: 13px; }
+  .kv dt { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); }
+  .kv dd { margin: 0; }
+  ul.limits { margin: 0; padding-left: 20px; font-size: 13.5px; color: #333a46; }
+  ul.limits li { margin-bottom: 6px; }
+  .notice { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  footer { margin-top: 26px; color: var(--muted); font-size: 12px; text-align: center; }
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .page { padding: 18px 14px 40px; }
+    .hero { padding: 22px 20px; }
+    section.block { padding: 18px 16px; }
+    .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kv { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .page { padding: 12px 10px 30px; }
+    .hero { padding: 19px 16px; }
+    section.block { padding: 16px 12px; }
+    .cards { gap: 9px; }
+    .card { padding: 12px; }
+    .card .value { font-size: 24px; }
+  }
+  @media print {
+    body { background: #fff; }
+    section.block, .hero { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="brand">ModelShift</div>
+    <h1>AI model dependency &amp; migration report</h1>
+    <p class="repo">{{ repository.path or repository.label }}</p>
+    <dl class="meta-grid">
+      <div><dt>Generated</dt><dd>{{ generated_at }}</dd></div>
+      <div><dt>Tool version</dt><dd>{{ tool_version }}</dd></div>
+      <div><dt>Configuration hash</dt><dd class="mono">{{ config_hash or "-" }}</dd></div>
+      <div><dt>Lifecycle registry</dt><dd>{{ registry_id or "-" }}</dd></div>
+    </dl>
+  </header>
+
+  <div class="disclaimer">{{ disclaimer }}</div>
+
+  <section class="block">
+    <h2>Summary</h2>
+    <div class="cards">
+      {% if scan_summary %}
+      <div class="card"><div class="label">Files scanned</div><div class="value">{{ scan_summary.files_scanned }}</div></div>
+      <div class="card"><div class="label">Dependencies found</div><div class="value">{{ scan_summary.findings }}</div></div>
+      <div class="card critical"><div class="label">Critical warnings</div><div class="value">{{ scan_summary.alerts.critical }}</div></div>
+      <div class="card warning"><div class="label">Warnings</div><div class="value">{{ scan_summary.alerts.warning }}</div></div>
+      {% endif %}
+      {% if cases_summary %}
+      <div class="card ok"><div class="label">Cases passed</div><div class="value">{{ cases_summary.passed }}/{{ cases_summary.total }}</div></div>
+      <div class="card critical"><div class="label">Cases failed</div><div class="value">{{ cases_summary.failed + cases_summary.errors }}</div></div>
+      <div class="card warning"><div class="label">Not comparable</div><div class="value">{{ cases_summary.not_comparable }}</div></div>
+      {% endif %}
+    </div>
+    {% if not scan_summary and not cases_summary %}
+    <p class="empty">This report contains neither a scan nor a migration run.</p>
+    {% endif %}
+  </section>
+
+  {% if scan_summary %}
+  <section class="block">
+    <h2>Lifecycle warnings</h2>
+    {% if scan.alerts %}
+    <div class="table-wrap" role="region" aria-label="Lifecycle alerts" tabindex="0">
+    <table class="lifecycle-table">
+      <thead>
+        <tr>
+          <th>Severity</th><th>Model</th><th>Provider</th><th>Status</th>
+          <th>Retirement</th><th>Replacement</th><th>Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for alert in scan.alerts %}
+        <tr>
+          <td><span class="badge badge-{{ alert.severity }}">{{ alert.severity }}</span></td>
+          <td class="mono">{{ alert.model_id }}</td>
+          <td>{{ alert.provider }}</td>
+          <td>
+            <span class="badge badge-{{ 'critical' if alert.status == 'retired' else ('warning' if alert.status in ['deprecated', 'scheduled_for_retirement', 'unknown'] else 'ok') }}">{{ alert.status }}</span>
+          </td>
+          <td class="mono">{{ alert.shutdown_at or "unknown" }}</td>
+          <td class="mono">{{ alert.replacement_id or "-" }}</td>
+          <td>
+            {% if alert.source_url %}<a href="{{ alert.source_url }}" rel="noreferrer noopener">{{ alert.source_id or alert.source_url }}</a>{% else %}<span class="badge badge-neutral">unverified</span>{% endif %}
+            <div class="alert-detail">
+              {{ alert.findings | length }} reference(s) &middot;
+              source status: {{ alert.source_status }} &middot;
+              verified: {{ alert.verified_at or "never" }}
+            </div>
+            {% if alert.conflict %}
+            <div class="alert-detail">Sources disagree, review required: <span class="mono">{{ alert.conflict_note }}</span></div>
+            {% endif %}
+            {% if alert.review_candidates %}
+            <div class="alert-detail">Review-only similar IDs: <span class="mono">{{ alert.review_candidates | join(", ") }}</span></div>
+            {% endif %}
+            {% if alert.excerpt %}<p class="excerpt">{{ alert.excerpt }}</p>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="empty">No model references were matched to registry records in this scan.</p>
+    {% endif %}
+  </section>
+
+  <section class="block">
+    <h2>Dependency inventory</h2>
+    {% if scan.findings %}
+    <div class="table-wrap" role="region" aria-label="Dependency inventory" tabindex="0">
+    <table>
+      <thead>
+        <tr><th>Provider</th><th>Model / value</th><th>Location</th><th>Detection</th><th>Confidence</th><th>Review</th><th>Snippet</th></tr>
+      </thead>
+      <tbody>
+        {% for finding in scan.findings %}
+        <tr>
+          <td>{{ finding.provider }}</td>
+          <td class="mono">{{ finding.model_id or finding.value or "-" }}</td>
+          <td class="mono">{{ finding.path }}{% if finding.line %}:{{ finding.line }}{% endif %}</td>
+          <td>{{ finding.detection_type }}</td>
+          <td>{{ finding.confidence }}</td>
+          <td>
+            <span class="badge badge-{{ 'ok' if finding.review_state == 'confirmed' else ('warning' if finding.review_state == 'review_candidate' else 'neutral') }}">{{ finding.review_state }}</span>
+          </td>
+          <td class="mono">{{ finding.snippet or "" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="empty">No supported model references were found. This does not prove the repository has none.</p>
+    {% endif %}
+  </section>
+
+  {% if unresolved %}
+  <section class="block">
+    <h2>Unresolved model references</h2>
+    <p class="empty">These references are dynamic, so ModelShift does not guess a model ID for them.</p>
+    <div class="table-wrap" role="region" aria-label="Unresolved model references" tabindex="0">
+    <table>
+      <thead><tr><th>Location</th><th>Expression</th><th>Key</th></tr></thead>
+      <tbody>
+        {% for finding in unresolved %}
+        <tr>
+          <td class="mono">{{ finding.path }}{% if finding.line %}:{{ finding.line }}{% endif %}</td>
+          <td class="mono">{{ finding.value or "-" }}</td>
+          <td class="mono">{{ finding.key or "-" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if scan.notices or scan.skipped_examples %}
+  <section class="block">
+    <h2>Scan notices</h2>
+    {% if scan.skipped_reasons %}
+    <p class="notice">Skipped files:
+      {% for reason, count in scan.skipped_reasons.items() %}{{ reason }}={{ count }}{% if not loop.last %}, {% endif %}{% endfor %}
+    </p>
+    {% endif %}
+    {% for name in scan.unsupported_files %}
+    <p class="notice">Unsupported file type: <span class="mono">{{ name }}</span></p>
+    {% endfor %}
+    {% for notice in scan.notices %}
+    <p class="notice">{{ notice }}</p>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% endif %}
+
+  {% if migration %}
+  <section class="block">
+    <h2>Migration test run</h2>
+    <dl class="kv">
+      <dt>Candidate model</dt><dd class="mono">{{ migration.run.candidate_id }}</dd>
+      <dt>Incumbent model</dt><dd class="mono">{{ migration.run.incumbent_id or "-" }}</dd>
+      <dt>Mode</dt><dd>{{ migration.run.mode }}{% if migration.run.mode == "offline" %} (saved outputs, no provider calls){% endif %}</dd>
+      <dt>Suite</dt><dd class="mono">{{ migration.suite.suite_id or migration.run.suite_id }} &middot; hash {{ migration.run.suite_hash }}</dd>
+      <dt>Run id</dt><dd class="mono">{{ migration.run.run_id }}</dd>
+      <dt>Started</dt><dd>{{ migration.run.started_at }}</dd>
+      <dt>Requests</dt><dd>{{ migration.run.request_count }}{% if migration.run.cost_estimate_usd is not none %} &middot; estimated cost ${{ migration.run.cost_estimate_usd }}{% else %} &middot; no cost estimate recorded{% endif %}</dd>
+      <dt>Result</dt>
+      <dd><span class="badge badge-{{ 'ok' if migration.run.status == 'passed' else ('critical' if migration.run.status == 'failed' else 'warning') }}">{{ migration.run.status }}</span></dd>
+    </dl>
+    {% for note in migration.run.notes %}<p class="notice">{{ note }}</p>{% endfor %}
+  </section>
+
+  <section class="block">
+    <h2>Case results</h2>
+    {% if not migration.run.cases %}
+    <p class="empty">The run recorded no cases.</p>
+    {% endif %}
+    {% for case in migration.run.cases %}
+    <div class="case">
+      <div class="case-head">
+        <span class="title">{{ case.case_id }}</span>
+        <span class="badge badge-{{ 'ok' if case.status == 'passed' else ('critical' if case.status in ['failed', 'error'] else 'warning') }}">{{ case.status }}</span>
+      </div>
+      <div class="case-meta">
+        baseline: {{ "saved" if case.baseline_available else "missing" }}
+        {% if case.failure_class %}&middot; failure class: <span class="mono">{{ case.failure_class }}</span>{% endif %}
+        {% if case.latency_ms is not none %}&middot; latency: {{ case.latency_ms }} ms{% endif %}
+        {% if case.error_code %}&middot; error code: <span class="mono">{{ case.error_code }}</span>{% endif %}
+      </div>
+      {% if case.message %}<div class="case-meta">{{ case.message }}</div>{% endif %}
+      {% if case.validators %}
+      <div class="table-wrap" role="region" aria-label="Case validation results" tabindex="0" style="margin-top:10px">
+      <table>
+        <thead><tr><th>Check</th><th>Type</th><th>Outcome</th><th>Detail</th></tr></thead>
+        <tbody>
+          {% for validator in case.validators %}
+          <tr>
+            <td class="mono">{{ validator.validator }}</td>
+            <td>{{ validator.type }}</td>
+            <td><span class="badge badge-{{ 'ok' if validator.status == 'passed' else ('critical' if validator.status in ['failed', 'error'] else 'neutral') }}">{{ validator.status }}</span></td>
+            <td>{{ validator.message }}{% if validator.expected %} <span class="mono">(expected: {{ validator.expected }})</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% endif %}
+      {% if case.diff and case.diff.diff %}
+      <h3 style="margin-top:14px">Diff against baseline</h3>
+      <pre>{{ case.diff.diff }}</pre>
+      {% elif case.diff %}
+      <p class="notice" style="margin-top:10px">{{ case.diff.summary }}</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="block">
+    <h2>Limitations</h2>
+    <ul class="limits">
+      {% for limitation in limitations %}<li>{{ limitation }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <footer>
+    Generated by ModelShift {{ tool_version }} &middot; local-first analysis, no repository upload
+  </footer>
+</div>
+</body>
+</html>

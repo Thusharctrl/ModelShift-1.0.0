@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModelShift report - sample-project</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --line: #dfe3ea;
+    --surface: #ffffff;
+    --surface-alt: #f6f8fb;
+    --critical: #a3231b;
+    --critical-bg: #fdeceb;
+    --warning: #8a5a00;
+    --warning-bg: #fff5e0;
+    --ok: #1d6b3a;
+    --ok-bg: #e9f6ee;
+    --info: #2a4d8f;
+    --info-bg: #eef3fd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #eef1f6;
+    color: var(--ink);
+    font: 15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .page { max-width: 1180px; margin: 0 auto; padding: 32px 28px 64px; }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px;
+  }
+  .brand {
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  h1 { font-size: 26px; margin: 8px 0 6px; letter-spacing: -.01em; }
+  h2 { font-size: 18px; margin: 0 0 12px; letter-spacing: -.01em; }
+  h3 { font-size: 15px; margin: 0 0 6px; }
+  .repo { color: var(--muted); margin: 0; word-break: break-all; }
+  .meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 0; }
+  .meta-grid div { border-top: 1px solid var(--line); padding-top: 10px; }
+  dt { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  dd { margin: 3px 0 0; font-size: 13px; word-break: break-word; }
+  section.block {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 18px;
+  }
+  .disclaimer {
+    margin-top: 18px;
+    background: var(--info-bg);
+    border: 1px solid #c9d8f4;
+    border-radius: 14px;
+    padding: 16px 20px;
+    color: #1f355f;
+    font-size: 14px;
+  }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .card { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card .value { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+  .card .label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .card.critical .value { color: var(--critical); }
+  .card.warning .value { color: var(--warning); }
+  .card.ok .value { color: var(--ok); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); background: var(--surface-alt); }
+  tr:last-child td { border-bottom: none; }
+  td.mono, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; }
+  .badge {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .badge-critical { color: var(--critical); background: var(--critical-bg); border-color: #f2c4c0; }
+  .badge-warning { color: var(--warning); background: var(--warning-bg); border-color: #f0d9a6; }
+  .badge-info { color: var(--info); background: var(--info-bg); border-color: #ccdaf5; }
+  .badge-ok { color: var(--ok); background: var(--ok-bg); border-color: #bfe2cc; }
+  .badge-neutral { color: var(--muted); background: var(--surface-alt); border-color: var(--line); }
+  .alert-detail { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .alert-detail a { color: var(--info); word-break: break-all; }
+  .excerpt {
+    margin: 8px 0 0;
+    background: var(--surface-alt);
+    border-left: 3px solid var(--line);
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #333a46;
+  }
+  .empty { color: var(--muted); font-size: 14px; margin: 0; }
+  .case { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+  .case:last-child { margin-bottom: 0; }
+  .case-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .case-head .title { font-weight: 700; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; }
+  .case-meta { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  pre {
+    background: #1d2229;
+    color: #e6e9ef;
+    border-radius: 8px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin: 10px 0 0;
+  }
+  .kv { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 14px; font-size: 13px; }
+  .kv dt { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); }
+  .kv dd { margin: 0; }
+  ul.limits { margin: 0; padding-left: 20px; font-size: 13.5px; color: #333a46; }
+  ul.limits li { margin-bottom: 6px; }
+  .notice { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  footer { margin-top: 26px; color: var(--muted); font-size: 12px; text-align: center; }
+  @media (max-width: 760px) {
+    .page { padding: 18px 14px 40px; }
+    .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kv { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; }
+    section.block, .hero { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="brand">ModelShift</div>
+    <h1>AI model dependency &amp; migration report</h1>
+    <p class="repo">C:\Users\jogip\.config\freebuff-desktop\local-projects\7e62b65c-4177-4391-adc3-1e15727c5aab\fixtures\sample-project</p>
+    <dl class="meta-grid">
+      <div><dt>Generated</dt><dd>2026-11-28T20:00:45.314801Z</dd></div>
+      <div><dt>Tool version</dt><dd>1.0.0</dd></div>
+      <div><dt>Configuration hash</dt><dd class="mono">b39cdf29fb08df1f</dd></div>
+      <div><dt>Lifecycle registry</dt><dd>modelshift-curated-2026-10</dd></div>
+    </dl>
+  </header>
+
+  <div class="disclaimer">ModelShift reports only what its configured patterns, registry entries and checks observed. A clean scan does not prove that no AI model dependency exists, and a passing migration suite does not prove behavioural equivalence, production safety, or complete coverage of the deployed application.</div>
+
+  <section class="block">
+    <h2>Summary</h2>
+    <div class="cards">
+      <div class="card"><div class="label">Files scanned</div><div class="value">10</div></div>
+      <div class="card"><div class="label">Dependencies found</div><div class="value">20</div></div>
+      <div class="card critical"><div class="label">Critical warnings</div><div class="value">4</div></div>
+      <div class="card warning"><div class="label">Warnings</div><div class="value">4</div></div>
+      <div class="card ok"><div class="label">Cases passed</div><div class="value">2/6</div></div>
+      <div class="card critical"><div class="label">Cases failed</div><div class="value">3</div></div>
+      <div class="card warning"><div class="label">Not comparable</div><div class="value">1</div></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Lifecycle warnings</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Severity</th><th>Model</th><th>Provider</th><th>Status</th>
+          <th>Retirement</th><th>Replacement</th><th>Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-critical">critical</span></td>
+          <td class="mono">claude-2.1</td>
+          <td>anthropic</td>
+          <td>
+            <span class="badge badge-critical">retired</span>
+          </td>
+          <td class="mono">unknown</td>
+          <td class="mono">claude-3-5-sonnet-20241022</td>
+          <td>
+<a href="https://docs.anthropic.com/en/docs/about-claude/model-deprecations" rel="noreferrer noopener">anthropic-deprecations</a>            <div class="alert-detail">
+              1 reference(s) &middot;
+              source status: ok &middot;
+              verified: 2026-10-21T00:00:00Z
+            </div>
+<p class="excerpt">Anthropic&#39;s model deprecations page lists Claude 2.1 as retired and directs users to current Claude models. The shutdown date is not recorded in this snapshot.</p>          </td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-critical">critical</span></td>
+          <td class="mono">claude-3-sonnet-20240229</td>
+          <td>anthropic</td>
+          <td>
+            <span class="badge badge-critical">retired</span>
+          </td>
+          <td class="mono">unknown</td>
+          <td class="mono">claude-3-5-sonnet-20241022</td>
+          <td>
+<a href="https://docs.anthropic.com/en/docs/about-claude/model-deprecations" rel="noreferrer noopener">anthropic-deprecations</a>            <div class="alert-detail">
+              1 reference(s) &middot;
+              source status: ok &middot;
+              verified: 2026-10-21T00:00:00Z
+            </div>
+            <div class="alert-detail">Review-only similar IDs: <span class="mono">claude-3-5-sonnet-20241022</span></div>
+<p class="excerpt">Anthropic&#39;s model deprecations page lists Claude 3 Sonnet as retired. The shutdown date is not recorded in this snapshot.</p>          </td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-critical">critical</span></td>
+          <td class="mono">gemini-1.0-pro</td>
+          <td>google</td>
+          <td>
+            <span class="badge badge-critical">retired</span>
+          </td>
+          <td class="mono">unknown</td>
+          <td class="mono">gemini-2.0-flash</td>
+          <td>
+<a href="https://ai.google.dev/gemini-api/docs/deprecations" rel="noreferrer noopener">gemini-deprecations</a>            <div class="alert-detail">
+              1 reference(s) &middot;
+              source status: ok &middot;
+              verified: 2026-10-21T00:00:00Z
+            </div>
+            <div class="alert-detail">Review-only similar IDs: <span class="mono">gemini-1.5-pro</span></div>
+<p class="excerpt">Google&#39;s Gemini API deprecations page lists gemini-1.0-pro among shut-down models and names newer Gemini models as replacements. The shutdown date is not recorded in this snapshot.</p>          </td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-critical">critical</span></td>
+          <td class="mono">text-davinci-003</td>
+          <td>openai</td>
+          <td>
+            <span class="badge badge-critical">retired</span>
+          </td>
+          <td class="mono">2024-01-04</td>
+          <td class="mono">gpt-3.5-turbo-instruct</td>
+          <td>
+<a href="https://developers.openai.com/api/docs/deprecations" rel="noreferrer noopener">openai-deprecations</a>            <div class="alert-detail">
+              2 reference(s) &middot;
+              source status: ok &middot;
+              verified: 2026-10-21T00:00:00Z
+            </div>
+<p class="excerpt">OpenAI&#39;s deprecations page records text-davinci-003 as shut down on 2024-01-04, with gpt-3.5-turbo-instruct given as the instruction-following replacement.</p>          </td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-warning">warning</span></td>
+          <td class="mono">claude-3-5-sonnet-20241022</td>
+          <td>anthropic</td>
+          <td>
+            <span class="badge badge-warning">deprecated</span>
+          </td>
+          <td class="mono">unknown</td>
+          <td class="mono">claude-sonnet-4-20250514</td>
+          <td>
+<a href="https://docs.anthropic.com/en/docs/about-claude/model-deprecations" rel="noreferrer noopener">anthropic-deprecations</a>            <div class="alert-detail">
+              1 reference(s) &middot;
+              source status: ok &middot;
+              verified: 2026-10-21T00:00:00Z
+            </div>
+            <div class="alert-detail">Review-only similar IDs: <span class="mono">claude-3-sonnet-20240229</span></div>
+<p class="excerpt">Anthropic&#39;s deprecations page lists Claude 3.5 Sonnet as a legacy model with newer Claude models recommended for new work. No shutdown date is stated in the captured snapshot.</p>          </td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-warning">warning</span></td>
+          <td class="mono">gemini-1.5-pro</td>
+          <td>google</td>
+          <td>
+            <span class="badge badge-warning">deprecated</span>
+          </td>
+          <td class="mono">unknown</td>
+          <td class="mono">gemini-2.5-pro</td>
+          <td>
+<a href="https://ai.google.dev/gemini-api/docs/deprecations" rel="noreferrer noopener">gemini-deprecations</a>            <div class="alert-detail">
+              2 reference(s) &middot;
+              source status: ok &middot;
+              verified: 2026-10-21T00:00:00Z
+            </div>
+            <div class="alert-detail">Review-only similar IDs: <span class="mono">gemini-1.0-pro, gemini-2.5-pro</span></div>
+<p class="excerpt">Google&#39;s deprecations page marks Gemini 1.5 models as deprecated with a later shutdown announced in the page. No date is captured in this snapshot.</p>          </td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-warning">warning</span></td>
+          <td class="mono">gpt-3.5-turbo</td>
+          <td>openai</td>
+          <td>
+            <span class="badge badge-warning">deprecated</span>
+          </td>
+          <td class="mono">unknown</td>
+          <td class="mono">gpt-4o-mini</td>
+          <td>
+<a href="https://developers.openai.com/api/docs/deprecations" rel="noreferrer noopener">openai-deprecations</a>            <div class="alert-detail">
+              1 reference(s) &middot;
+              source status: ok &middot;
+              verified: 2026-10-21T00:00:00Z
+            </div>
+<p class="excerpt">The captured deprecations page lists gpt-3.5-turbo among legacy chat models and recommends newer small models for cost-sensitive work. No shutdown date is stated in the captured snapshot.</p>          </td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-warning">warning</span></td>
+          <td class="mono">gpt-4</td>
+          <td>openai</td>
+          <td>
+            <span class="badge badge-warning">deprecated</span>
+          </td>
+          <td class="mono">unknown</td>
+          <td class="mono">gpt-4.1</td>
+          <td>
+<a href="https://developers.openai.com/api/docs/deprecations" rel="noreferrer noopener">openai-deprecations</a>            <div class="alert-detail">
+              1 reference(s) &middot;
+              source status: ok &middot;
+              verified: 2026-10-21T00:00:00Z
+            </div>
+            <div class="alert-detail">Review-only similar IDs: <span class="mono">gpt-4o</span></div>
+<p class="excerpt">OpenAI&#39;s deprecations page groups the original gpt-4 model with legacy models and points new work at newer GPT-4 family models. No shutdown date is stated in the captured snapshot.</p>          </td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-info">info</span></td>
+          <td class="mono">claude-sonnet-4-20250514</td>
+          <td>anthropic</td>
+          <td>
+            <span class="badge badge-ok">active</span>
+          </td>
+          <td class="mono">unknown</td>
+          <td class="mono">-</td>
+          <td>
+<a href="https://docs.anthropic.com/en/docs/about-claude/model-deprecations" rel="noreferrer noopener">anthropic-deprecations</a>            <div class="alert-detail">
+              1 reference(s) &middot;
+              source status: ok &middot;
+              verified: 2026-10-21T00:00:00Z
+            </div>
+<p class="excerpt">The captured Anthropic deprecations page lists no retirement for claude-sonnet-4-20250514.</p>          </td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-info">info</span></td>
+          <td class="mono">gpt-4o</td>
+          <td>openai</td>
+          <td>
+            <span class="badge badge-ok">active</span>
+          </td>
+          <td class="mono">unknown</td>
+          <td class="mono">-</td>
+          <td>
+<a href="https://developers.openai.com/api/docs/deprecations" rel="noreferrer noopener">openai-deprecations</a>            <div class="alert-detail">
+              1 reference(s) &middot;
+              source status: ok &middot;
+              verified: 2026-10-21T00:00:00Z
+            </div>
+            <div class="alert-detail">Review-only similar IDs: <span class="mono">gpt-4</span></div>
+<p class="excerpt">The captured OpenAI deprecation page lists no shutdown for gpt-4o.</p>          </td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-info">info</span></td>
+          <td class="mono">gpt-4o-mini</td>
+          <td>openai</td>
+          <td>
+            <span class="badge badge-ok">active</span>
+          </td>
+          <td class="mono">unknown</td>
+          <td class="mono">-</td>
+          <td>
+<a href="https://developers.openai.com/api/docs/deprecations" rel="noreferrer noopener">openai-deprecations</a>            <div class="alert-detail">
+              3 reference(s) &middot;
+              source status: ok &middot;
+              verified: 2026-10-21T00:00:00Z
+            </div>
+<p class="excerpt">The captured OpenAI deprecation page lists no shutdown for gpt-4o-mini.</p>          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <h2>Dependency inventory</h2>
+    <table>
+      <thead>
+        <tr><th>Provider</th><th>Model / value</th><th>Location</th><th>Detection</th><th>Confidence</th><th>Review</th><th>Snippet</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>openai</td>
+          <td class="mono">gpt-4o</td>
+          <td class="mono">.env.example:3</td>
+          <td>env_example</td>
+          <td>high</td>
+          <td>
+            <span class="badge badge-ok">confirmed</span>
+          </td>
+          <td class="mono">OPENAI_MODEL=gpt-4o</td>
+        </tr>
+        <tr>
+          <td>anthropic</td>
+          <td class="mono">claude-sonnet-4-20250514</td>
+          <td class="mono">.env.example:4</td>
+          <td>env_example</td>
+          <td>high</td>
+          <td>
+            <span class="badge badge-ok">confirmed</span>
+          </td>
+          <td class="mono">ANTHROPIC_MODEL=claude-sonnet-4-20250514</td>
+        </tr>
+        <tr>
+          <td>azure_openai</td>
+          <td class="mono">support-bot-prod</td>
+          <td class="mono">.env.example:5</td>
+          <td>env_example</td>
+          <td>medium</td>
+          <td>
+            <span class="badge badge-warning">review_candidate</span>
+          </td>
+          <td class="mono">AZURE_OPENAI_DEPLOYMENT=support-bot-prod</td>
+        </tr>
+        <tr>
+          <td>anthropic</td>
+          <td class="mono">claude-3-sonnet-20240229</td>
+          <td class="mono">app/anthropic_client.py:5</td>
+          <td>model_constant</td>
+          <td>high</td>
+          <td>
+            <span class="badge badge-ok">confirmed</span>
+          </td>
+          <td class="mono">CLAUDE_MODEL = &#34;claude-3-sonnet-20240229&#34;</td>
+        </tr>
+        <tr>
+          <td>anthropic</td>
+          <td class="mono">claude-2.1</td>
+          <td class="mono">app/anthropic_client.py:11</td>
+          <td>sdk_call</td>
+          <td>high</td>
+          <td>
+            <span class="badge badge-ok">confirmed</span>
+          </td>
+          <td class="mono">model=&#34;claude-2.1&#34;,</td>
+        </tr>
+        <tr>
+          <td>anthropic</td>
+          <td class="mono">CLAUDE_MODEL</td>
+          <td class="mono">app/anthropic_client.py:20</td>
+          <td>sdk_call</td>
+          <td>low</td>
+          <td>
+            <span class="badge badge-neutral">unresolved</span>
+          </td>
+          <td class="mono">reply = client.messages.create(model=CLAUDE_MODEL, messages=[{&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: text}])</td>
+        </tr>
+        <tr>
+          <td>openai</td>
+          <td class="mono">gpt-4o-mini</td>
+          <td class="mono">app/dynamic.py:9</td>
+          <td>model_constant</td>
+          <td>low</td>
+          <td>
+            <span class="badge badge-warning">review_candidate</span>
+          </td>
+          <td class="mono">MODEL_FROM_ENV = os.environ.get(&#34;OPENAI_MODEL&#34;, &#34;gpt-4o-mini&#34;)</td>
+        </tr>
+        <tr>
+          <td>unknown</td>
+          <td class="mono">os.environ.get(&#39;OPENAI_MODEL&#39;, &#39;gpt-4o-mini&#39;)</td>
+          <td class="mono">app/dynamic.py:9</td>
+          <td>model_constant</td>
+          <td>low</td>
+          <td>
+            <span class="badge badge-neutral">unresolved</span>
+          </td>
+          <td class="mono">MODEL_FROM_ENV = os.environ.get(&#34;OPENAI_MODEL&#34;, &#34;gpt-4o-mini&#34;)</td>
+        </tr>
+        <tr>
+          <td>openai</td>
+          <td class="mono">gpt-4o-mini</td>
+          <td class="mono">app/dynamic.py:14</td>
+          <td>model_constant</td>
+          <td>low</td>
+          <td>
+            <span class="badge badge-warning">review_candidate</span>
+          </td>
+          <td class="mono">model=os.getenv(&#34;OPENAI_MODEL&#34;, &#34;gpt-4o-mini&#34;),</td>
+        </tr>
+        <tr>
+          <td>openai</td>
+          <td class="mono">os.getenv(&#39;OPENAI_MODEL&#39;, &#39;gpt-4o-mini&#39;)</td>
+          <td class="mono">app/dynamic.py:14</td>
+          <td>sdk_call</td>
+          <td>low</td>
+          <td>
+            <span class="badge badge-neutral">unresolved</span>
+          </td>
+          <td class="mono">model=os.getenv(&#34;OPENAI_MODEL&#34;, &#34;gpt-4o-mini&#34;),</td>
+        </tr>
+        <tr>
+          <td>google</td>
+          <td class="mono">gemini-1.0-pro</td>
+          <td class="mono">app/gemini_client.py:7</td>
+          <td>positional_model_arg</td>
+          <td>high</td>
+          <td>
+            <span class="badge badge-ok">confirmed</span>
+          </td>
+          <td class="mono">model = genai.GenerativeModel(&#34;gemini-1.0-pro&#34;)</td>
+        </tr>
+        <tr>
+          <td>openai</td>
+          <td class="mono">gpt-4</td>
+          <td class="mono">app/openai_client.py:15</td>
+          <td>sdk_call</td>
+          <td>high</td>
+          <td>
+            <span class="badge badge-ok">confirmed</span>
+          </td>
+          <td class="mono">model=&#34;gpt-4&#34;,</td>
+        </tr>
+        <tr>
+          <td>openai</td>
+          <td class="mono">text-davinci-003</td>
+          <td class="mono">app/openai_client.py:27</td>
+          <td>sdk_call</td>
+          <td>high</td>
+          <td>
+            <span class="badge badge-ok">confirmed</span>
+          </td>
+          <td class="mono">model=&#34;text-davinci-003&#34;,</td>
+        </tr>
+        <tr>
+          <td>openai</td>
+          <td class="mono">gpt-4o-mini</td>
+          <td class="mono">app/runtime_config.py:7</td>
+          <td>string_literal</td>
+          <td>medium</td>
+          <td>
+            <span class="badge badge-ok">confirmed</span>
+          </td>
+          <td class="mono">settings[&#34;model&#34;] = &#34;gpt-4o-mini&#34;</td>
+        </tr>
+        <tr>
+          <td>openai</td>
+          <td class="mono">settings[&#39;model&#39;]</td>
+          <td class="mono">app/runtime_config.py:12</td>
+          <td>sdk_call</td>
+          <td>low</td>
+          <td>
+            <span class="badge badge-neutral">unresolved</span>
+          </td>
+          <td class="mono">model=settings[&#34;model&#34;],</td>
+        </tr>
+        <tr>
+          <td>openai</td>
+          <td class="mono">text-davinci-003</td>
+          <td class="mono">config/app.json:4</td>
+          <td>config_key</td>
+          <td>high</td>
+          <td>
+            <span class="badge badge-ok">confirmed</span>
+          </td>
+          <td class="mono">&#34;model&#34;: &#34;text-davinci-003&#34;,</td>
+        </tr>
+        <tr>
+          <td>google</td>
+          <td class="mono">gemini-1.5-pro</td>
+          <td class="mono">config/service.toml:2</td>
+          <td>config_key</td>
+          <td>high</td>
+          <td>
+            <span class="badge badge-ok">confirmed</span>
+          </td>
+          <td class="mono">model_name = &#34;gemini-1.5-pro&#34;</td>
+        </tr>
+        <tr>
+          <td>google</td>
+          <td class="mono">gemini-1.5-pro</td>
+          <td class="mono">config/service.toml:6</td>
+          <td>config_key</td>
+          <td>high</td>
+          <td>
+            <span class="badge badge-ok">confirmed</span>
+          </td>
+          <td class="mono">engine = &#34;gemini-1.5-pro&#34;</td>
+        </tr>
+        <tr>
+          <td>openai</td>
+          <td class="mono">gpt-3.5-turbo</td>
+          <td class="mono">config/settings.yaml:3</td>
+          <td>config_key</td>
+          <td>high</td>
+          <td>
+            <span class="badge badge-ok">confirmed</span>
+          </td>
+          <td class="mono">model: gpt-3.5-turbo</td>
+        </tr>
+        <tr>
+          <td>anthropic</td>
+          <td class="mono">claude-3-5-sonnet-20241022</td>
+          <td class="mono">config/settings.yaml:6</td>
+          <td>config_key</td>
+          <td>high</td>
+          <td>
+            <span class="badge badge-ok">confirmed</span>
+          </td>
+          <td class="mono">model_name: claude-3-5-sonnet-20241022</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <h2>Unresolved model references</h2>
+    <p class="empty">These references are dynamic, so ModelShift does not guess a model ID for them.</p>
+    <table>
+      <thead><tr><th>Location</th><th>Expression</th><th>Key</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="mono">.env.example:5</td>
+          <td class="mono">support-bot-prod</td>
+          <td class="mono">AZURE_OPENAI_DEPLOYMENT</td>
+        </tr>
+        <tr>
+          <td class="mono">app/anthropic_client.py:20</td>
+          <td class="mono">CLAUDE_MODEL</td>
+          <td class="mono">model</td>
+        </tr>
+        <tr>
+          <td class="mono">app/dynamic.py:9</td>
+          <td class="mono">os.environ.get(&#39;OPENAI_MODEL&#39;, &#39;gpt-4o-mini&#39;)</td>
+          <td class="mono">MODEL_FROM_ENV</td>
+        </tr>
+        <tr>
+          <td class="mono">app/dynamic.py:14</td>
+          <td class="mono">os.getenv(&#39;OPENAI_MODEL&#39;, &#39;gpt-4o-mini&#39;)</td>
+          <td class="mono">model</td>
+        </tr>
+        <tr>
+          <td class="mono">app/runtime_config.py:12</td>
+          <td class="mono">settings[&#39;model&#39;]</td>
+          <td class="mono">model</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <h2>Scan notices</h2>
+    <p class="notice">Skipped files:
+secret-bearing file=1, unsupported file type=1    </p>
+    <p class="notice">Unsupported file type: <span class="mono">notes.md</span></p>
+  </section>
+
+  <section class="block">
+    <h2>Migration test run</h2>
+    <dl class="kv">
+      <dt>Candidate model</dt><dd class="mono">claude-sonnet-4-20250514</dd>
+      <dt>Incumbent model</dt><dd class="mono">claude-2.1</dd>
+      <dt>Mode</dt><dd>offline (saved outputs, no provider calls)</dd>
+      <dt>Suite</dt><dd class="mono">sample-migration-suite &middot; hash f29c4cd2e64a9b67</dd>
+      <dt>Run id</dt><dd class="mono">42a037ad025d</dd>
+      <dt>Started</dt><dd>2026-11-28T20:00:44.763111Z</dd>
+      <dt>Requests</dt><dd>0 &middot; no cost estimate recorded</dd>
+      <dt>Result</dt>
+      <dd><span class="badge badge-critical">failed</span></dd>
+    </dl>
+<p class="notice">Offline replay: no model provider was called. Candidate outputs came from saved responses.</p><p class="notice">1 case(s) were not comparable; their absence of failure is not a pass.</p>  </section>
+
+  <section class="block">
+    <h2>Case results</h2>
+    <div class="case">
+      <div class="case-head">
+        <span class="title">ticket-001-schema</span>
+        <span class="badge badge-ok">passed</span>
+      </div>
+      <div class="case-meta">
+        baseline: saved
+      </div>
+<div class="case-meta">all configured checks passed</div>      <table style="margin-top:10px">
+        <thead><tr><th>Check</th><th>Type</th><th>Outcome</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mono">json_schema</td>
+            <td>json_schema</td>
+            <td><span class="badge badge-ok">passed</span></td>
+            <td>output satisfies the schema <span class="mono">(expected: schemas/ticket.schema.json)</span></td>
+          </tr>
+          <tr>
+            <td class="mono">required_fields</td>
+            <td>required_fields</td>
+            <td><span class="badge badge-ok">passed</span></td>
+            <td>all required fields are present <span class="mono">(expected: category, priority, summary)</span></td>
+          </tr>
+          <tr>
+            <td class="mono">baseline_match</td>
+            <td>baseline_match</td>
+            <td><span class="badge badge-ok">passed</span></td>
+            <td>candidate output matches the saved baseline</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="notice" style="margin-top:10px">candidate output is structurally identical to the baseline</p>
+    </div>
+    <div class="case">
+      <div class="case-head">
+        <span class="title">ticket-002-exact</span>
+        <span class="badge badge-ok">passed</span>
+      </div>
+      <div class="case-meta">
+        baseline: missing
+      </div>
+<div class="case-meta">all configured checks passed</div>      <table style="margin-top:10px">
+        <thead><tr><th>Check</th><th>Type</th><th>Outcome</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mono">exact</td>
+            <td>exact</td>
+            <td><span class="badge badge-ok">passed</span></td>
+            <td>output matches the expected value <span class="mono">(expected: MIGRATION_OK)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="case">
+      <div class="case-head">
+        <span class="title">ticket-003-missing-field</span>
+        <span class="badge badge-critical">failed</span>
+      </div>
+      <div class="case-meta">
+        baseline: saved
+&middot; failure class: <span class="mono">missing_required_field</span>      </div>
+<div class="case-meta">3 validator(s) failed: required_fields, json_schema, baseline_match</div>      <table style="margin-top:10px">
+        <thead><tr><th>Check</th><th>Type</th><th>Outcome</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mono">required_fields</td>
+            <td>required_fields</td>
+            <td><span class="badge badge-critical">failed</span></td>
+            <td>missing: priority <span class="mono">(expected: category, priority)</span></td>
+          </tr>
+          <tr>
+            <td class="mono">json_schema</td>
+            <td>json_schema</td>
+            <td><span class="badge badge-critical">failed</span></td>
+            <td>(root): &#39;priority&#39; is a required property <span class="mono">(expected: schemas/ticket.schema.json)</span></td>
+          </tr>
+          <tr>
+            <td class="mono">baseline_match</td>
+            <td>baseline_match</td>
+            <td><span class="badge badge-critical">failed</span></td>
+            <td>candidate output differs from the saved baseline</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:14px">Diff against baseline</h3>
+      <pre>--- baseline
++++ candidate
+@@ -1,6 +1 @@
+-{
+-  &#34;category&#34;: &#34;technical&#34;,
+-  &#34;priority&#34;: &#34;normal&#34;,
+-  &#34;summary&#34;: &#34;The dashboard fails to render for the affected tenant.&#34;
+-}
+-
++{&#34;category&#34;: &#34;technical&#34;, &#34;summary&#34;: &#34;The dashboard fails to render for the affected tenant.&#34;}</pre>
+    </div>
+    <div class="case">
+      <div class="case-head">
+        <span class="title">ticket-004-contains</span>
+        <span class="badge badge-critical">failed</span>
+      </div>
+      <div class="case-meta">
+        baseline: saved
+&middot; failure class: <span class="mono">baseline_mismatch</span>      </div>
+<div class="case-meta">1 validator(s) failed: baseline_match</div>      <table style="margin-top:10px">
+        <thead><tr><th>Check</th><th>Type</th><th>Outcome</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mono">contains</td>
+            <td>contains</td>
+            <td><span class="badge badge-ok">passed</span></td>
+            <td>output contains &#39;on-call&#39; <span class="mono">(expected: on-call)</span></td>
+          </tr>
+          <tr>
+            <td class="mono">regex</td>
+            <td>regex</td>
+            <td><span class="badge badge-ok">passed</span></td>
+            <td>pattern matched: &#39;Escalations&#39; <span class="mono">(expected: (?i)escalat\w+)</span></td>
+          </tr>
+          <tr>
+            <td class="mono">baseline_match</td>
+            <td>baseline_match</td>
+            <td><span class="badge badge-critical">failed</span></td>
+            <td>candidate output differs from the saved baseline</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:14px">Diff against baseline</h3>
+      <pre>--- baseline
++++ candidate
+@@ -1 +1 @@
+-Escalations go to the on-call engineer after 15 minutes.
++Escalations reach the on-call engineer after 15 minutes.</pre>
+    </div>
+    <div class="case">
+      <div class="case-head">
+        <span class="title">ticket-005-no-baseline</span>
+        <span class="badge badge-warning">not_comparable</span>
+      </div>
+      <div class="case-meta">
+        baseline: missing
+&middot; failure class: <span class="mono">not_comparable</span>      </div>
+<div class="case-meta">no candidate output was recorded for this case; nothing could be evaluated</div>    </div>
+    <div class="case">
+      <div class="case-head">
+        <span class="title">ticket-006-malformed-json</span>
+        <span class="badge badge-critical">failed</span>
+      </div>
+      <div class="case-meta">
+        baseline: missing
+&middot; failure class: <span class="mono">malformed_json</span>      </div>
+<div class="case-meta">1 validator(s) failed: json_schema</div>      <table style="margin-top:10px">
+        <thead><tr><th>Check</th><th>Type</th><th>Outcome</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mono">json_schema</td>
+            <td>json_schema</td>
+            <td><span class="badge badge-critical">failed</span></td>
+            <td>cannot apply JSON Schema: output is not valid JSON (Expecting value at line 1, column 1) <span class="mono">(expected: schemas/ticket.schema.json)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Limitations</h2>
+    <ul class="limits">
+<li>Detection is limited to the supported patterns in docs/SUPPORTED_PATTERNS.md. Model IDs built at runtime, loaded from a database, or written in other languages are not covered.</li><li>Lifecycle facts come only from the registry entries shipped with or added to the tool. A model that has no record is reported as unknown, which is not evidence that the model is still active.</li><li>A passing migration case means the configured deterministic checks passed for that case. It does not establish semantic equivalence, latency parity, cost parity or production safety.</li><li>Cases without a saved baseline or a validator are marked not comparable rather than passed.</li><li>Provider-side model aliases, sampling and backend routing can change outputs between runs, so exact replay is not guaranteed even with identical parameters.</li>    </ul>
+  </section>
+
+  <footer>
+    Generated by ModelShift 1.0.0 &middot; local-first analysis, no repository upload
+  </footer>
+</div>
+</body>
+</html>

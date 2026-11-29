@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ticket classification",
+  "type": "object",
+  "required": ["category", "priority", "summary"],
+  "properties": {
+    "category": { "type": "string", "enum": ["billing", "technical", "account"] },
+    "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+    "summary": { "type": "string", "minLength": 10 }
+  },
+  "additionalProperties": false
+}
