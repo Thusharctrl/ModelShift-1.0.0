@@ -43,17 +43,39 @@ Requires Python 3.11 or newer.
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e .
-modelshift --version
 ```
 
-For development and tests:
+Activate the environment in your shell:
 
 ```bash
-pip install -e ".[dev]"
-pytest -q
+# macOS / Linux
+source .venv/bin/activate
 ```
+
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
+
+Then install ModelShift and confirm the CLI is available:
+
+```bash
+python -m pip install -e .
+modelshift --version
+modelshift --help
+```
+
+For development, install the optional test dependency and run the test suite from the
+active virtual environment:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest -q
+```
+
+If `modelshift` is not found, activate the virtual environment; the equivalent module
+entry point is `python -m modelshift`. Python versions below 3.11 are not supported.
+See [CLI reference](docs/CLI.md) for command options and exit codes.
 
 ## Quickstart
 
@@ -74,6 +96,9 @@ modelshift test \
 # 4. Render the combined report for the latest scan and run
 modelshift report --out modelshift-report.html
 ```
+
+If you run the report command again with the same output path, add `--force` to replace
+the existing report files.
 
 Step 3 prints `3 failed` for the fixture suite, because the fixture deliberately contains
 a dropped required field, a changed baseline sentence and a malformed JSON response.
